@@ -99,8 +99,8 @@ fn the_readme_status_reports_the_round_count() {
     let counts = round_counts(&text);
     assert_eq!(
         counts,
-        ["77"],
-        "README status must report exactly one closed round count and it must be 77 of 100"
+        ["78"],
+        "README status must report exactly one closed round count and it must be 78 of 100"
     );
 }
 
