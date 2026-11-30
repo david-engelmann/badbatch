@@ -18729,6 +18729,644 @@
     "stdout": "",
     "stderr": "error: fixture file is not valid JSON, fx/x.json\n"
    }
+  },
+  {
+   "name": "fixture-sign-plus-confidence",
+   "source": "oracle",
+   "setup": {
+    "stamp.txt": "stamp run-bb36\nagent writer-3\nprompt-hash b41d90\nmodel synth-writer-2\nfile src/base.py created aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nartifact out/gone.html unclassed ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff derived-from src/base.py\n",
+    "state.txt": "file src/base.py aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+    "fx/missing.json": "{\n  \"judgment_point\": \"classification\",\n  \"request\": {\n    \"artifact\": \"out/gone.html\",\n    \"digest\": \"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\n    \"parents\": [\n      \"src/base.py\"\n    ],\n    \"status\": \"missing\"\n  },\n  \"response\": {\n    \"choice\": \"irreversible\",\n    \"confidence\": +0.9,\n    \"kind\": \"choice\",\n    \"probabilities\": {\n      \"irreversible\": 0.9,\n      \"reversible\": 0.05,\n      \"reversible-with-compensation\": 0.05\n    }\n  },\n  \"synthetic\": true\n}\n"
+   },
+   "argv": [
+    "recall",
+    "stamp.txt",
+    "state.txt",
+    "src/base.py",
+    "--fixtures",
+    "fx"
+   ],
+   "expect": {
+    "code": 2,
+    "stderr": "error: fixture file is not valid JSON, fx/missing.json\n",
+    "stdout": ""
+   }
+  },
+  {
+   "name": "fixture-sign-pair-plusplus-confidence",
+   "source": "oracle",
+   "setup": {
+    "stamp.txt": "stamp run-bb36\nagent writer-3\nprompt-hash b41d90\nmodel synth-writer-2\nfile src/base.py created aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nartifact out/gone.html unclassed ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff derived-from src/base.py\n",
+    "state.txt": "file src/base.py aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+    "fx/missing.json": "{\n  \"judgment_point\": \"classification\",\n  \"request\": {\n    \"artifact\": \"out/gone.html\",\n    \"digest\": \"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\n    \"parents\": [\n      \"src/base.py\"\n    ],\n    \"status\": \"missing\"\n  },\n  \"response\": {\n    \"choice\": \"irreversible\",\n    \"confidence\": ++0.9,\n    \"kind\": \"choice\",\n    \"probabilities\": {\n      \"irreversible\": 0.9,\n      \"reversible\": 0.05,\n      \"reversible-with-compensation\": 0.05\n    }\n  },\n  \"synthetic\": true\n}\n"
+   },
+   "argv": [
+    "recall",
+    "stamp.txt",
+    "state.txt",
+    "src/base.py",
+    "--fixtures",
+    "fx"
+   ],
+   "expect": {
+    "code": 2,
+    "stderr": "error: fixture file is not valid JSON, fx/missing.json\n",
+    "stdout": ""
+   }
+  },
+  {
+   "name": "fixture-sign-pair-plusminus-confidence",
+   "source": "oracle",
+   "setup": {
+    "stamp.txt": "stamp run-bb36\nagent writer-3\nprompt-hash b41d90\nmodel synth-writer-2\nfile src/base.py created aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nartifact out/gone.html unclassed ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff derived-from src/base.py\n",
+    "state.txt": "file src/base.py aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+    "fx/missing.json": "{\n  \"judgment_point\": \"classification\",\n  \"request\": {\n    \"artifact\": \"out/gone.html\",\n    \"digest\": \"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\n    \"parents\": [\n      \"src/base.py\"\n    ],\n    \"status\": \"missing\"\n  },\n  \"response\": {\n    \"choice\": \"irreversible\",\n    \"confidence\": +-0.9,\n    \"kind\": \"choice\",\n    \"probabilities\": {\n      \"irreversible\": 0.9,\n      \"reversible\": 0.05,\n      \"reversible-with-compensation\": 0.05\n    }\n  },\n  \"synthetic\": true\n}\n"
+   },
+   "argv": [
+    "recall",
+    "stamp.txt",
+    "state.txt",
+    "src/base.py",
+    "--fixtures",
+    "fx"
+   ],
+   "expect": {
+    "code": 2,
+    "stderr": "error: fixture file is not valid JSON, fx/missing.json\n",
+    "stdout": ""
+   }
+  },
+  {
+   "name": "fixture-sign-pair-minusplus-confidence",
+   "source": "oracle",
+   "setup": {
+    "stamp.txt": "stamp run-bb36\nagent writer-3\nprompt-hash b41d90\nmodel synth-writer-2\nfile src/base.py created aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nartifact out/gone.html unclassed ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff derived-from src/base.py\n",
+    "state.txt": "file src/base.py aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+    "fx/missing.json": "{\n  \"judgment_point\": \"classification\",\n  \"request\": {\n    \"artifact\": \"out/gone.html\",\n    \"digest\": \"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\n    \"parents\": [\n      \"src/base.py\"\n    ],\n    \"status\": \"missing\"\n  },\n  \"response\": {\n    \"choice\": \"irreversible\",\n    \"confidence\": -+0.9,\n    \"kind\": \"choice\",\n    \"probabilities\": {\n      \"irreversible\": 0.9,\n      \"reversible\": 0.05,\n      \"reversible-with-compensation\": 0.05\n    }\n  },\n  \"synthetic\": true\n}\n"
+   },
+   "argv": [
+    "recall",
+    "stamp.txt",
+    "state.txt",
+    "src/base.py",
+    "--fixtures",
+    "fx"
+   ],
+   "expect": {
+    "code": 2,
+    "stderr": "error: fixture file is not valid JSON, fx/missing.json\n",
+    "stdout": ""
+   }
+  },
+  {
+   "name": "fixture-sign-pair-minusminus-confidence",
+   "source": "oracle",
+   "setup": {
+    "stamp.txt": "stamp run-bb36\nagent writer-3\nprompt-hash b41d90\nmodel synth-writer-2\nfile src/base.py created aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nartifact out/gone.html unclassed ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff derived-from src/base.py\n",
+    "state.txt": "file src/base.py aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+    "fx/missing.json": "{\n  \"judgment_point\": \"classification\",\n  \"request\": {\n    \"artifact\": \"out/gone.html\",\n    \"digest\": \"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\n    \"parents\": [\n      \"src/base.py\"\n    ],\n    \"status\": \"missing\"\n  },\n  \"response\": {\n    \"choice\": \"irreversible\",\n    \"confidence\": --0.9,\n    \"kind\": \"choice\",\n    \"probabilities\": {\n      \"irreversible\": 0.9,\n      \"reversible\": 0.05,\n      \"reversible-with-compensation\": 0.05\n    }\n  },\n  \"synthetic\": true\n}\n"
+   },
+   "argv": [
+    "recall",
+    "stamp.txt",
+    "state.txt",
+    "src/base.py",
+    "--fixtures",
+    "fx"
+   ],
+   "expect": {
+    "code": 2,
+    "stderr": "error: fixture file is not valid JSON, fx/missing.json\n",
+    "stdout": ""
+   }
+  },
+  {
+   "name": "fixture-sign-plus-prob-reversible",
+   "source": "oracle",
+   "setup": {
+    "stamp.txt": "stamp run-bb36\nagent writer-3\nprompt-hash b41d90\nmodel synth-writer-2\nfile src/base.py created aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nartifact out/gone.html unclassed ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff derived-from src/base.py\n",
+    "state.txt": "file src/base.py aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+    "fx/missing.json": "{\n  \"judgment_point\": \"classification\",\n  \"request\": {\n    \"artifact\": \"out/gone.html\",\n    \"digest\": \"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\n    \"parents\": [\n      \"src/base.py\"\n    ],\n    \"status\": \"missing\"\n  },\n  \"response\": {\n    \"choice\": \"irreversible\",\n    \"confidence\": 0.9,\n    \"kind\": \"choice\",\n    \"probabilities\": {\n      \"irreversible\": 0.9,\n      \"reversible\": +0.05,\n      \"reversible-with-compensation\": 0.05\n    }\n  },\n  \"synthetic\": true\n}\n"
+   },
+   "argv": [
+    "recall",
+    "stamp.txt",
+    "state.txt",
+    "src/base.py",
+    "--fixtures",
+    "fx"
+   ],
+   "expect": {
+    "code": 2,
+    "stderr": "error: fixture file is not valid JSON, fx/missing.json\n",
+    "stdout": ""
+   }
+  },
+  {
+   "name": "fixture-sign-pair-plusplus-prob-reversible",
+   "source": "oracle",
+   "setup": {
+    "stamp.txt": "stamp run-bb36\nagent writer-3\nprompt-hash b41d90\nmodel synth-writer-2\nfile src/base.py created aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nartifact out/gone.html unclassed ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff derived-from src/base.py\n",
+    "state.txt": "file src/base.py aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+    "fx/missing.json": "{\n  \"judgment_point\": \"classification\",\n  \"request\": {\n    \"artifact\": \"out/gone.html\",\n    \"digest\": \"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\n    \"parents\": [\n      \"src/base.py\"\n    ],\n    \"status\": \"missing\"\n  },\n  \"response\": {\n    \"choice\": \"irreversible\",\n    \"confidence\": 0.9,\n    \"kind\": \"choice\",\n    \"probabilities\": {\n      \"irreversible\": 0.9,\n      \"reversible\": ++0.05,\n      \"reversible-with-compensation\": 0.05\n    }\n  },\n  \"synthetic\": true\n}\n"
+   },
+   "argv": [
+    "recall",
+    "stamp.txt",
+    "state.txt",
+    "src/base.py",
+    "--fixtures",
+    "fx"
+   ],
+   "expect": {
+    "code": 2,
+    "stderr": "error: fixture file is not valid JSON, fx/missing.json\n",
+    "stdout": ""
+   }
+  },
+  {
+   "name": "fixture-sign-pair-plusminus-prob-reversible",
+   "source": "oracle",
+   "setup": {
+    "stamp.txt": "stamp run-bb36\nagent writer-3\nprompt-hash b41d90\nmodel synth-writer-2\nfile src/base.py created aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nartifact out/gone.html unclassed ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff derived-from src/base.py\n",
+    "state.txt": "file src/base.py aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+    "fx/missing.json": "{\n  \"judgment_point\": \"classification\",\n  \"request\": {\n    \"artifact\": \"out/gone.html\",\n    \"digest\": \"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\n    \"parents\": [\n      \"src/base.py\"\n    ],\n    \"status\": \"missing\"\n  },\n  \"response\": {\n    \"choice\": \"irreversible\",\n    \"confidence\": 0.9,\n    \"kind\": \"choice\",\n    \"probabilities\": {\n      \"irreversible\": 0.9,\n      \"reversible\": +-0.05,\n      \"reversible-with-compensation\": 0.05\n    }\n  },\n  \"synthetic\": true\n}\n"
+   },
+   "argv": [
+    "recall",
+    "stamp.txt",
+    "state.txt",
+    "src/base.py",
+    "--fixtures",
+    "fx"
+   ],
+   "expect": {
+    "code": 2,
+    "stderr": "error: fixture file is not valid JSON, fx/missing.json\n",
+    "stdout": ""
+   }
+  },
+  {
+   "name": "fixture-sign-pair-minusplus-prob-reversible",
+   "source": "oracle",
+   "setup": {
+    "stamp.txt": "stamp run-bb36\nagent writer-3\nprompt-hash b41d90\nmodel synth-writer-2\nfile src/base.py created aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nartifact out/gone.html unclassed ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff derived-from src/base.py\n",
+    "state.txt": "file src/base.py aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+    "fx/missing.json": "{\n  \"judgment_point\": \"classification\",\n  \"request\": {\n    \"artifact\": \"out/gone.html\",\n    \"digest\": \"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\n    \"parents\": [\n      \"src/base.py\"\n    ],\n    \"status\": \"missing\"\n  },\n  \"response\": {\n    \"choice\": \"irreversible\",\n    \"confidence\": 0.9,\n    \"kind\": \"choice\",\n    \"probabilities\": {\n      \"irreversible\": 0.9,\n      \"reversible\": -+0.05,\n      \"reversible-with-compensation\": 0.05\n    }\n  },\n  \"synthetic\": true\n}\n"
+   },
+   "argv": [
+    "recall",
+    "stamp.txt",
+    "state.txt",
+    "src/base.py",
+    "--fixtures",
+    "fx"
+   ],
+   "expect": {
+    "code": 2,
+    "stderr": "error: fixture file is not valid JSON, fx/missing.json\n",
+    "stdout": ""
+   }
+  },
+  {
+   "name": "fixture-sign-pair-minusminus-prob-reversible",
+   "source": "oracle",
+   "setup": {
+    "stamp.txt": "stamp run-bb36\nagent writer-3\nprompt-hash b41d90\nmodel synth-writer-2\nfile src/base.py created aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nartifact out/gone.html unclassed ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff derived-from src/base.py\n",
+    "state.txt": "file src/base.py aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+    "fx/missing.json": "{\n  \"judgment_point\": \"classification\",\n  \"request\": {\n    \"artifact\": \"out/gone.html\",\n    \"digest\": \"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\n    \"parents\": [\n      \"src/base.py\"\n    ],\n    \"status\": \"missing\"\n  },\n  \"response\": {\n    \"choice\": \"irreversible\",\n    \"confidence\": 0.9,\n    \"kind\": \"choice\",\n    \"probabilities\": {\n      \"irreversible\": 0.9,\n      \"reversible\": --0.05,\n      \"reversible-with-compensation\": 0.05\n    }\n  },\n  \"synthetic\": true\n}\n"
+   },
+   "argv": [
+    "recall",
+    "stamp.txt",
+    "state.txt",
+    "src/base.py",
+    "--fixtures",
+    "fx"
+   ],
+   "expect": {
+    "code": 2,
+    "stderr": "error: fixture file is not valid JSON, fx/missing.json\n",
+    "stdout": ""
+   }
+  },
+  {
+   "name": "fixture-sign-plus-prob-reversible-with-compensation",
+   "source": "oracle",
+   "setup": {
+    "stamp.txt": "stamp run-bb36\nagent writer-3\nprompt-hash b41d90\nmodel synth-writer-2\nfile src/base.py created aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nartifact out/gone.html unclassed ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff derived-from src/base.py\n",
+    "state.txt": "file src/base.py aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+    "fx/missing.json": "{\n  \"judgment_point\": \"classification\",\n  \"request\": {\n    \"artifact\": \"out/gone.html\",\n    \"digest\": \"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\n    \"parents\": [\n      \"src/base.py\"\n    ],\n    \"status\": \"missing\"\n  },\n  \"response\": {\n    \"choice\": \"irreversible\",\n    \"confidence\": 0.9,\n    \"kind\": \"choice\",\n    \"probabilities\": {\n      \"irreversible\": 0.9,\n      \"reversible\": 0.05,\n      \"reversible-with-compensation\": +0.05\n    }\n  },\n  \"synthetic\": true\n}\n"
+   },
+   "argv": [
+    "recall",
+    "stamp.txt",
+    "state.txt",
+    "src/base.py",
+    "--fixtures",
+    "fx"
+   ],
+   "expect": {
+    "code": 2,
+    "stderr": "error: fixture file is not valid JSON, fx/missing.json\n",
+    "stdout": ""
+   }
+  },
+  {
+   "name": "fixture-sign-pair-plusplus-prob-reversible-with-compensation",
+   "source": "oracle",
+   "setup": {
+    "stamp.txt": "stamp run-bb36\nagent writer-3\nprompt-hash b41d90\nmodel synth-writer-2\nfile src/base.py created aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nartifact out/gone.html unclassed ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff derived-from src/base.py\n",
+    "state.txt": "file src/base.py aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+    "fx/missing.json": "{\n  \"judgment_point\": \"classification\",\n  \"request\": {\n    \"artifact\": \"out/gone.html\",\n    \"digest\": \"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\n    \"parents\": [\n      \"src/base.py\"\n    ],\n    \"status\": \"missing\"\n  },\n  \"response\": {\n    \"choice\": \"irreversible\",\n    \"confidence\": 0.9,\n    \"kind\": \"choice\",\n    \"probabilities\": {\n      \"irreversible\": 0.9,\n      \"reversible\": 0.05,\n      \"reversible-with-compensation\": ++0.05\n    }\n  },\n  \"synthetic\": true\n}\n"
+   },
+   "argv": [
+    "recall",
+    "stamp.txt",
+    "state.txt",
+    "src/base.py",
+    "--fixtures",
+    "fx"
+   ],
+   "expect": {
+    "code": 2,
+    "stderr": "error: fixture file is not valid JSON, fx/missing.json\n",
+    "stdout": ""
+   }
+  },
+  {
+   "name": "fixture-sign-pair-plusminus-prob-reversible-with-compensation",
+   "source": "oracle",
+   "setup": {
+    "stamp.txt": "stamp run-bb36\nagent writer-3\nprompt-hash b41d90\nmodel synth-writer-2\nfile src/base.py created aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nartifact out/gone.html unclassed ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff derived-from src/base.py\n",
+    "state.txt": "file src/base.py aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+    "fx/missing.json": "{\n  \"judgment_point\": \"classification\",\n  \"request\": {\n    \"artifact\": \"out/gone.html\",\n    \"digest\": \"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\n    \"parents\": [\n      \"src/base.py\"\n    ],\n    \"status\": \"missing\"\n  },\n  \"response\": {\n    \"choice\": \"irreversible\",\n    \"confidence\": 0.9,\n    \"kind\": \"choice\",\n    \"probabilities\": {\n      \"irreversible\": 0.9,\n      \"reversible\": 0.05,\n      \"reversible-with-compensation\": +-0.05\n    }\n  },\n  \"synthetic\": true\n}\n"
+   },
+   "argv": [
+    "recall",
+    "stamp.txt",
+    "state.txt",
+    "src/base.py",
+    "--fixtures",
+    "fx"
+   ],
+   "expect": {
+    "code": 2,
+    "stderr": "error: fixture file is not valid JSON, fx/missing.json\n",
+    "stdout": ""
+   }
+  },
+  {
+   "name": "fixture-sign-pair-minusplus-prob-reversible-with-compensation",
+   "source": "oracle",
+   "setup": {
+    "stamp.txt": "stamp run-bb36\nagent writer-3\nprompt-hash b41d90\nmodel synth-writer-2\nfile src/base.py created aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nartifact out/gone.html unclassed ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff derived-from src/base.py\n",
+    "state.txt": "file src/base.py aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+    "fx/missing.json": "{\n  \"judgment_point\": \"classification\",\n  \"request\": {\n    \"artifact\": \"out/gone.html\",\n    \"digest\": \"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\n    \"parents\": [\n      \"src/base.py\"\n    ],\n    \"status\": \"missing\"\n  },\n  \"response\": {\n    \"choice\": \"irreversible\",\n    \"confidence\": 0.9,\n    \"kind\": \"choice\",\n    \"probabilities\": {\n      \"irreversible\": 0.9,\n      \"reversible\": 0.05,\n      \"reversible-with-compensation\": -+0.05\n    }\n  },\n  \"synthetic\": true\n}\n"
+   },
+   "argv": [
+    "recall",
+    "stamp.txt",
+    "state.txt",
+    "src/base.py",
+    "--fixtures",
+    "fx"
+   ],
+   "expect": {
+    "code": 2,
+    "stderr": "error: fixture file is not valid JSON, fx/missing.json\n",
+    "stdout": ""
+   }
+  },
+  {
+   "name": "fixture-sign-pair-minusminus-prob-reversible-with-compensation",
+   "source": "oracle",
+   "setup": {
+    "stamp.txt": "stamp run-bb36\nagent writer-3\nprompt-hash b41d90\nmodel synth-writer-2\nfile src/base.py created aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nartifact out/gone.html unclassed ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff derived-from src/base.py\n",
+    "state.txt": "file src/base.py aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+    "fx/missing.json": "{\n  \"judgment_point\": \"classification\",\n  \"request\": {\n    \"artifact\": \"out/gone.html\",\n    \"digest\": \"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\n    \"parents\": [\n      \"src/base.py\"\n    ],\n    \"status\": \"missing\"\n  },\n  \"response\": {\n    \"choice\": \"irreversible\",\n    \"confidence\": 0.9,\n    \"kind\": \"choice\",\n    \"probabilities\": {\n      \"irreversible\": 0.9,\n      \"reversible\": 0.05,\n      \"reversible-with-compensation\": --0.05\n    }\n  },\n  \"synthetic\": true\n}\n"
+   },
+   "argv": [
+    "recall",
+    "stamp.txt",
+    "state.txt",
+    "src/base.py",
+    "--fixtures",
+    "fx"
+   ],
+   "expect": {
+    "code": 2,
+    "stderr": "error: fixture file is not valid JSON, fx/missing.json\n",
+    "stdout": ""
+   }
+  },
+  {
+   "name": "fixture-sign-plus-prob-irreversible",
+   "source": "oracle",
+   "setup": {
+    "stamp.txt": "stamp run-bb36\nagent writer-3\nprompt-hash b41d90\nmodel synth-writer-2\nfile src/base.py created aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nartifact out/gone.html unclassed ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff derived-from src/base.py\n",
+    "state.txt": "file src/base.py aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+    "fx/missing.json": "{\n  \"judgment_point\": \"classification\",\n  \"request\": {\n    \"artifact\": \"out/gone.html\",\n    \"digest\": \"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\n    \"parents\": [\n      \"src/base.py\"\n    ],\n    \"status\": \"missing\"\n  },\n  \"response\": {\n    \"choice\": \"irreversible\",\n    \"confidence\": 0.9,\n    \"kind\": \"choice\",\n    \"probabilities\": {\n      \"irreversible\": +0.9,\n      \"reversible\": 0.05,\n      \"reversible-with-compensation\": 0.05\n    }\n  },\n  \"synthetic\": true\n}\n"
+   },
+   "argv": [
+    "recall",
+    "stamp.txt",
+    "state.txt",
+    "src/base.py",
+    "--fixtures",
+    "fx"
+   ],
+   "expect": {
+    "code": 2,
+    "stderr": "error: fixture file is not valid JSON, fx/missing.json\n",
+    "stdout": ""
+   }
+  },
+  {
+   "name": "fixture-sign-pair-plusplus-prob-irreversible",
+   "source": "oracle",
+   "setup": {
+    "stamp.txt": "stamp run-bb36\nagent writer-3\nprompt-hash b41d90\nmodel synth-writer-2\nfile src/base.py created aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nartifact out/gone.html unclassed ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff derived-from src/base.py\n",
+    "state.txt": "file src/base.py aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+    "fx/missing.json": "{\n  \"judgment_point\": \"classification\",\n  \"request\": {\n    \"artifact\": \"out/gone.html\",\n    \"digest\": \"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\n    \"parents\": [\n      \"src/base.py\"\n    ],\n    \"status\": \"missing\"\n  },\n  \"response\": {\n    \"choice\": \"irreversible\",\n    \"confidence\": 0.9,\n    \"kind\": \"choice\",\n    \"probabilities\": {\n      \"irreversible\": ++0.9,\n      \"reversible\": 0.05,\n      \"reversible-with-compensation\": 0.05\n    }\n  },\n  \"synthetic\": true\n}\n"
+   },
+   "argv": [
+    "recall",
+    "stamp.txt",
+    "state.txt",
+    "src/base.py",
+    "--fixtures",
+    "fx"
+   ],
+   "expect": {
+    "code": 2,
+    "stderr": "error: fixture file is not valid JSON, fx/missing.json\n",
+    "stdout": ""
+   }
+  },
+  {
+   "name": "fixture-sign-pair-plusminus-prob-irreversible",
+   "source": "oracle",
+   "setup": {
+    "stamp.txt": "stamp run-bb36\nagent writer-3\nprompt-hash b41d90\nmodel synth-writer-2\nfile src/base.py created aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nartifact out/gone.html unclassed ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff derived-from src/base.py\n",
+    "state.txt": "file src/base.py aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+    "fx/missing.json": "{\n  \"judgment_point\": \"classification\",\n  \"request\": {\n    \"artifact\": \"out/gone.html\",\n    \"digest\": \"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\n    \"parents\": [\n      \"src/base.py\"\n    ],\n    \"status\": \"missing\"\n  },\n  \"response\": {\n    \"choice\": \"irreversible\",\n    \"confidence\": 0.9,\n    \"kind\": \"choice\",\n    \"probabilities\": {\n      \"irreversible\": +-0.9,\n      \"reversible\": 0.05,\n      \"reversible-with-compensation\": 0.05\n    }\n  },\n  \"synthetic\": true\n}\n"
+   },
+   "argv": [
+    "recall",
+    "stamp.txt",
+    "state.txt",
+    "src/base.py",
+    "--fixtures",
+    "fx"
+   ],
+   "expect": {
+    "code": 2,
+    "stderr": "error: fixture file is not valid JSON, fx/missing.json\n",
+    "stdout": ""
+   }
+  },
+  {
+   "name": "fixture-sign-pair-minusplus-prob-irreversible",
+   "source": "oracle",
+   "setup": {
+    "stamp.txt": "stamp run-bb36\nagent writer-3\nprompt-hash b41d90\nmodel synth-writer-2\nfile src/base.py created aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nartifact out/gone.html unclassed ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff derived-from src/base.py\n",
+    "state.txt": "file src/base.py aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+    "fx/missing.json": "{\n  \"judgment_point\": \"classification\",\n  \"request\": {\n    \"artifact\": \"out/gone.html\",\n    \"digest\": \"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\n    \"parents\": [\n      \"src/base.py\"\n    ],\n    \"status\": \"missing\"\n  },\n  \"response\": {\n    \"choice\": \"irreversible\",\n    \"confidence\": 0.9,\n    \"kind\": \"choice\",\n    \"probabilities\": {\n      \"irreversible\": -+0.9,\n      \"reversible\": 0.05,\n      \"reversible-with-compensation\": 0.05\n    }\n  },\n  \"synthetic\": true\n}\n"
+   },
+   "argv": [
+    "recall",
+    "stamp.txt",
+    "state.txt",
+    "src/base.py",
+    "--fixtures",
+    "fx"
+   ],
+   "expect": {
+    "code": 2,
+    "stderr": "error: fixture file is not valid JSON, fx/missing.json\n",
+    "stdout": ""
+   }
+  },
+  {
+   "name": "fixture-sign-pair-minusminus-prob-irreversible",
+   "source": "oracle",
+   "setup": {
+    "stamp.txt": "stamp run-bb36\nagent writer-3\nprompt-hash b41d90\nmodel synth-writer-2\nfile src/base.py created aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nartifact out/gone.html unclassed ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff derived-from src/base.py\n",
+    "state.txt": "file src/base.py aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+    "fx/missing.json": "{\n  \"judgment_point\": \"classification\",\n  \"request\": {\n    \"artifact\": \"out/gone.html\",\n    \"digest\": \"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\n    \"parents\": [\n      \"src/base.py\"\n    ],\n    \"status\": \"missing\"\n  },\n  \"response\": {\n    \"choice\": \"irreversible\",\n    \"confidence\": 0.9,\n    \"kind\": \"choice\",\n    \"probabilities\": {\n      \"irreversible\": --0.9,\n      \"reversible\": 0.05,\n      \"reversible-with-compensation\": 0.05\n    }\n  },\n  \"synthetic\": true\n}\n"
+   },
+   "argv": [
+    "recall",
+    "stamp.txt",
+    "state.txt",
+    "src/base.py",
+    "--fixtures",
+    "fx"
+   ],
+   "expect": {
+    "code": 2,
+    "stderr": "error: fixture file is not valid JSON, fx/missing.json\n",
+    "stdout": ""
+   }
+  },
+  {
+   "name": "fixture-sign-pair-plusplus-ranking-score",
+   "source": "oracle",
+   "setup": {
+    "stamp.txt": "stamp run-bb14\nagent writer-3\nprompt-hash b41d90\nmodel synth-writer-2\nfile src/a.py created aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nfile src/b.py created bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nartifact build/only-a.bin reversible eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee derived-from src/a.py\nartifact build/shared.bin reversible cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc derived-from src/a.py, src/b.py\nartifact build/deep.bin irreversible dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd derived-from build/shared.bin\n",
+    "state.txt": "file src/a.py aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nfile src/b.py bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nfile build/shared.bin cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\nfile build/deep.bin 0000000000000000000000000000000000000000000000000000000000000000\n",
+    "fx2/x.json": "{\n  \"judgment_point\": \"compensation-ranking\",\n  \"request\": {\n    \"artifact\": \"build/only-a.bin\",\n    \"candidate\": [],\n    \"chain\": \"src/a.py -> build/only-a.bin\",\n    \"class\": \"reversible\",\n    \"status\": \"current\"\n  },\n  \"response\": {\n    \"confidence\": 0.9,\n    \"kind\": \"score\",\n    \"score\": ++0.8\n  },\n  \"synthetic\": true\n}\n"
+   },
+   "argv": [
+    "recall",
+    "stamp.txt",
+    "state.txt",
+    "src/a.py",
+    "--fixtures",
+    "fx2"
+   ],
+   "expect": {
+    "code": 2,
+    "stderr": "error: fixture file is not valid JSON, fx2/x.json\n",
+    "stdout": ""
+   }
+  },
+  {
+   "name": "fixture-sign-pair-plusminus-ranking-score",
+   "source": "oracle",
+   "setup": {
+    "stamp.txt": "stamp run-bb14\nagent writer-3\nprompt-hash b41d90\nmodel synth-writer-2\nfile src/a.py created aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nfile src/b.py created bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nartifact build/only-a.bin reversible eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee derived-from src/a.py\nartifact build/shared.bin reversible cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc derived-from src/a.py, src/b.py\nartifact build/deep.bin irreversible dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd derived-from build/shared.bin\n",
+    "state.txt": "file src/a.py aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nfile src/b.py bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nfile build/shared.bin cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\nfile build/deep.bin 0000000000000000000000000000000000000000000000000000000000000000\n",
+    "fx2/x.json": "{\n  \"judgment_point\": \"compensation-ranking\",\n  \"request\": {\n    \"artifact\": \"build/only-a.bin\",\n    \"candidate\": [],\n    \"chain\": \"src/a.py -> build/only-a.bin\",\n    \"class\": \"reversible\",\n    \"status\": \"current\"\n  },\n  \"response\": {\n    \"confidence\": 0.9,\n    \"kind\": \"score\",\n    \"score\": +-0.8\n  },\n  \"synthetic\": true\n}\n"
+   },
+   "argv": [
+    "recall",
+    "stamp.txt",
+    "state.txt",
+    "src/a.py",
+    "--fixtures",
+    "fx2"
+   ],
+   "expect": {
+    "code": 2,
+    "stderr": "error: fixture file is not valid JSON, fx2/x.json\n",
+    "stdout": ""
+   }
+  },
+  {
+   "name": "fixture-sign-pair-minusplus-ranking-score",
+   "source": "oracle",
+   "setup": {
+    "stamp.txt": "stamp run-bb14\nagent writer-3\nprompt-hash b41d90\nmodel synth-writer-2\nfile src/a.py created aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nfile src/b.py created bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nartifact build/only-a.bin reversible eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee derived-from src/a.py\nartifact build/shared.bin reversible cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc derived-from src/a.py, src/b.py\nartifact build/deep.bin irreversible dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd derived-from build/shared.bin\n",
+    "state.txt": "file src/a.py aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nfile src/b.py bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nfile build/shared.bin cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\nfile build/deep.bin 0000000000000000000000000000000000000000000000000000000000000000\n",
+    "fx2/x.json": "{\n  \"judgment_point\": \"compensation-ranking\",\n  \"request\": {\n    \"artifact\": \"build/only-a.bin\",\n    \"candidate\": [],\n    \"chain\": \"src/a.py -> build/only-a.bin\",\n    \"class\": \"reversible\",\n    \"status\": \"current\"\n  },\n  \"response\": {\n    \"confidence\": 0.9,\n    \"kind\": \"score\",\n    \"score\": -+0.8\n  },\n  \"synthetic\": true\n}\n"
+   },
+   "argv": [
+    "recall",
+    "stamp.txt",
+    "state.txt",
+    "src/a.py",
+    "--fixtures",
+    "fx2"
+   ],
+   "expect": {
+    "code": 2,
+    "stderr": "error: fixture file is not valid JSON, fx2/x.json\n",
+    "stdout": ""
+   }
+  },
+  {
+   "name": "fixture-sign-pair-minusminus-ranking-score",
+   "source": "oracle",
+   "setup": {
+    "stamp.txt": "stamp run-bb14\nagent writer-3\nprompt-hash b41d90\nmodel synth-writer-2\nfile src/a.py created aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nfile src/b.py created bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nartifact build/only-a.bin reversible eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee derived-from src/a.py\nartifact build/shared.bin reversible cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc derived-from src/a.py, src/b.py\nartifact build/deep.bin irreversible dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd derived-from build/shared.bin\n",
+    "state.txt": "file src/a.py aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nfile src/b.py bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nfile build/shared.bin cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\nfile build/deep.bin 0000000000000000000000000000000000000000000000000000000000000000\n",
+    "fx2/x.json": "{\n  \"judgment_point\": \"compensation-ranking\",\n  \"request\": {\n    \"artifact\": \"build/only-a.bin\",\n    \"candidate\": [],\n    \"chain\": \"src/a.py -> build/only-a.bin\",\n    \"class\": \"reversible\",\n    \"status\": \"current\"\n  },\n  \"response\": {\n    \"confidence\": 0.9,\n    \"kind\": \"score\",\n    \"score\": --0.8\n  },\n  \"synthetic\": true\n}\n"
+   },
+   "argv": [
+    "recall",
+    "stamp.txt",
+    "state.txt",
+    "src/a.py",
+    "--fixtures",
+    "fx2"
+   ],
+   "expect": {
+    "code": 2,
+    "stderr": "error: fixture file is not valid JSON, fx2/x.json\n",
+    "stdout": ""
+   }
+  },
+  {
+   "name": "fixture-sign-plus-ranking-confidence",
+   "source": "oracle",
+   "setup": {
+    "stamp.txt": "stamp run-bb14\nagent writer-3\nprompt-hash b41d90\nmodel synth-writer-2\nfile src/a.py created aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nfile src/b.py created bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nartifact build/only-a.bin reversible eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee derived-from src/a.py\nartifact build/shared.bin reversible cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc derived-from src/a.py, src/b.py\nartifact build/deep.bin irreversible dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd derived-from build/shared.bin\n",
+    "state.txt": "file src/a.py aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nfile src/b.py bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nfile build/shared.bin cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\nfile build/deep.bin 0000000000000000000000000000000000000000000000000000000000000000\n",
+    "fx2/x.json": "{\n  \"judgment_point\": \"compensation-ranking\",\n  \"request\": {\n    \"artifact\": \"build/only-a.bin\",\n    \"candidate\": [],\n    \"chain\": \"src/a.py -> build/only-a.bin\",\n    \"class\": \"reversible\",\n    \"status\": \"current\"\n  },\n  \"response\": {\n    \"confidence\": +0.9,\n    \"kind\": \"score\",\n    \"score\": 0.8\n  },\n  \"synthetic\": true\n}\n"
+   },
+   "argv": [
+    "recall",
+    "stamp.txt",
+    "state.txt",
+    "src/a.py",
+    "--fixtures",
+    "fx2"
+   ],
+   "expect": {
+    "code": 2,
+    "stderr": "error: fixture file is not valid JSON, fx2/x.json\n",
+    "stdout": ""
+   }
+  },
+  {
+   "name": "fixture-sign-pair-plusplus-ranking-confidence",
+   "source": "oracle",
+   "setup": {
+    "stamp.txt": "stamp run-bb14\nagent writer-3\nprompt-hash b41d90\nmodel synth-writer-2\nfile src/a.py created aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nfile src/b.py created bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nartifact build/only-a.bin reversible eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee derived-from src/a.py\nartifact build/shared.bin reversible cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc derived-from src/a.py, src/b.py\nartifact build/deep.bin irreversible dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd derived-from build/shared.bin\n",
+    "state.txt": "file src/a.py aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nfile src/b.py bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nfile build/shared.bin cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\nfile build/deep.bin 0000000000000000000000000000000000000000000000000000000000000000\n",
+    "fx2/x.json": "{\n  \"judgment_point\": \"compensation-ranking\",\n  \"request\": {\n    \"artifact\": \"build/only-a.bin\",\n    \"candidate\": [],\n    \"chain\": \"src/a.py -> build/only-a.bin\",\n    \"class\": \"reversible\",\n    \"status\": \"current\"\n  },\n  \"response\": {\n    \"confidence\": ++0.9,\n    \"kind\": \"score\",\n    \"score\": 0.8\n  },\n  \"synthetic\": true\n}\n"
+   },
+   "argv": [
+    "recall",
+    "stamp.txt",
+    "state.txt",
+    "src/a.py",
+    "--fixtures",
+    "fx2"
+   ],
+   "expect": {
+    "code": 2,
+    "stderr": "error: fixture file is not valid JSON, fx2/x.json\n",
+    "stdout": ""
+   }
+  },
+  {
+   "name": "fixture-sign-pair-plusminus-ranking-confidence",
+   "source": "oracle",
+   "setup": {
+    "stamp.txt": "stamp run-bb14\nagent writer-3\nprompt-hash b41d90\nmodel synth-writer-2\nfile src/a.py created aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nfile src/b.py created bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nartifact build/only-a.bin reversible eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee derived-from src/a.py\nartifact build/shared.bin reversible cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc derived-from src/a.py, src/b.py\nartifact build/deep.bin irreversible dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd derived-from build/shared.bin\n",
+    "state.txt": "file src/a.py aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nfile src/b.py bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nfile build/shared.bin cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\nfile build/deep.bin 0000000000000000000000000000000000000000000000000000000000000000\n",
+    "fx2/x.json": "{\n  \"judgment_point\": \"compensation-ranking\",\n  \"request\": {\n    \"artifact\": \"build/only-a.bin\",\n    \"candidate\": [],\n    \"chain\": \"src/a.py -> build/only-a.bin\",\n    \"class\": \"reversible\",\n    \"status\": \"current\"\n  },\n  \"response\": {\n    \"confidence\": +-0.9,\n    \"kind\": \"score\",\n    \"score\": 0.8\n  },\n  \"synthetic\": true\n}\n"
+   },
+   "argv": [
+    "recall",
+    "stamp.txt",
+    "state.txt",
+    "src/a.py",
+    "--fixtures",
+    "fx2"
+   ],
+   "expect": {
+    "code": 2,
+    "stderr": "error: fixture file is not valid JSON, fx2/x.json\n",
+    "stdout": ""
+   }
+  },
+  {
+   "name": "fixture-sign-pair-minusplus-ranking-confidence",
+   "source": "oracle",
+   "setup": {
+    "stamp.txt": "stamp run-bb14\nagent writer-3\nprompt-hash b41d90\nmodel synth-writer-2\nfile src/a.py created aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nfile src/b.py created bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nartifact build/only-a.bin reversible eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee derived-from src/a.py\nartifact build/shared.bin reversible cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc derived-from src/a.py, src/b.py\nartifact build/deep.bin irreversible dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd derived-from build/shared.bin\n",
+    "state.txt": "file src/a.py aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nfile src/b.py bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nfile build/shared.bin cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\nfile build/deep.bin 0000000000000000000000000000000000000000000000000000000000000000\n",
+    "fx2/x.json": "{\n  \"judgment_point\": \"compensation-ranking\",\n  \"request\": {\n    \"artifact\": \"build/only-a.bin\",\n    \"candidate\": [],\n    \"chain\": \"src/a.py -> build/only-a.bin\",\n    \"class\": \"reversible\",\n    \"status\": \"current\"\n  },\n  \"response\": {\n    \"confidence\": -+0.9,\n    \"kind\": \"score\",\n    \"score\": 0.8\n  },\n  \"synthetic\": true\n}\n"
+   },
+   "argv": [
+    "recall",
+    "stamp.txt",
+    "state.txt",
+    "src/a.py",
+    "--fixtures",
+    "fx2"
+   ],
+   "expect": {
+    "code": 2,
+    "stderr": "error: fixture file is not valid JSON, fx2/x.json\n",
+    "stdout": ""
+   }
+  },
+  {
+   "name": "fixture-sign-pair-minusminus-ranking-confidence",
+   "source": "oracle",
+   "setup": {
+    "stamp.txt": "stamp run-bb14\nagent writer-3\nprompt-hash b41d90\nmodel synth-writer-2\nfile src/a.py created aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nfile src/b.py created bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nartifact build/only-a.bin reversible eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee derived-from src/a.py\nartifact build/shared.bin reversible cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc derived-from src/a.py, src/b.py\nartifact build/deep.bin irreversible dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd derived-from build/shared.bin\n",
+    "state.txt": "file src/a.py aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nfile src/b.py bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nfile build/shared.bin cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\nfile build/deep.bin 0000000000000000000000000000000000000000000000000000000000000000\n",
+    "fx2/x.json": "{\n  \"judgment_point\": \"compensation-ranking\",\n  \"request\": {\n    \"artifact\": \"build/only-a.bin\",\n    \"candidate\": [],\n    \"chain\": \"src/a.py -> build/only-a.bin\",\n    \"class\": \"reversible\",\n    \"status\": \"current\"\n  },\n  \"response\": {\n    \"confidence\": --0.9,\n    \"kind\": \"score\",\n    \"score\": 0.8\n  },\n  \"synthetic\": true\n}\n"
+   },
+   "argv": [
+    "recall",
+    "stamp.txt",
+    "state.txt",
+    "src/a.py",
+    "--fixtures",
+    "fx2"
+   ],
+   "expect": {
+    "code": 2,
+    "stderr": "error: fixture file is not valid JSON, fx2/x.json\n",
+    "stdout": ""
+   }
   }
  ]
 }
