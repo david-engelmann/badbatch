@@ -47,6 +47,29 @@ artifact docs/summary.md reversible-with-compensation 684303e5b6aaf5323aabb483b3
 artifact exports/report.pdf irreversible 492731e3de3cdce6740a08859ff78756a4f4cc00ce16d5e829823bc4dcf5ee4f derived-from docs/summary.md
 ```
 
+## What it covers and what it does not
+
+| Badbatch does | Badbatch does not |
+| --- | --- |
+| Stamp each file and artifact a recorded run left behind with its digest and parents | Watch a live run or record it as it happens |
+| Walk the stamp graph and list every downstream artifact once, with its chain | Guess at links the stamp does not record |
+| Sort each artifact into reversible, reversible with compensation, or irreversible | Change, delete, or restore any file |
+| Compare each artifact with a recorded current state as current, drifted, or missing | Read the working tree on its own |
+| Print candidate compensations for a human reviewer | Execute or approve a recall |
+
+## Related tools
+
+| Tool | What it covers |
+| --- | --- |
+| [flighttape](https://github.com/david-engelmann/flighttape) | Records the agent run itself as one tape of events, tool calls, diffs, spend, timings, and outcome |
+| [secondtake](https://github.com/david-engelmann/secondtake) | Compares runs from before and after a setup change and proposes keep, tune, or revert |
+| [paperproof](https://github.com/david-engelmann/paperproof) | Checks an agent's work report against the evidence it cites |
+| [recognitio](https://github.com/david-engelmann/recognitio) | Pulls a pull request or commit range into one verified review packet |
+
+## Documentation
+
+The [docs index](docs/README.md) lists the guide, the contract, the roadmap, and the example files. The [guide](docs/GUIDE.md) walks the examples from a run record to a recall plan.
+
 ## Usage
 
 ### stamp
