@@ -51,7 +51,7 @@ artifact exports/report.pdf irreversible 492731e3de3cdce6740a08859ff78756a4f4cc0
 
 | Badbatch does | Badbatch does not |
 | --- | --- |
-| Stamp each file and artifact a recorded run left behind with its digest and parents | Watch a live run or record it as it happens |
+| Stamp each file a recorded run touched with its action and content digest, or none for a deleted file, and each artifact with its class, digest, and parents | Watch a live run or record it as it happens |
 | Walk the stamp graph and list every downstream artifact once, with its chain | Guess at links the stamp does not record |
 | Sort each artifact into reversible, reversible with compensation, or irreversible | Change, delete, or restore any file |
 | Compare each artifact with a recorded current state as current, drifted, or missing | Read the working tree on its own |
