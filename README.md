@@ -6,6 +6,8 @@ Badbatch is a command line tool that works from recorded files. The stamp comman
 
 [![CI](https://github.com/david-engelmann/badbatch/actions/workflows/ci.yml/badge.svg)](https://github.com/david-engelmann/badbatch/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+![badbatch stamping a run record, then recalling everything downstream of src/report.py](docs/media/quickstart.svg)
+
 ```console
 $ ./target/debug/badbatch recall examples/stamp.txt examples/current-state.txt src/report.py
 recall src/report.py
@@ -68,7 +70,7 @@ artifact exports/report.pdf irreversible 492731e3de3cdce6740a08859ff78756a4f4cc0
 
 ## Documentation
 
-The [docs index](docs/README.md) lists the guide, the contract, the roadmap, and the example files. The [guide](docs/GUIDE.md) walks the examples from a run record to a recall plan.
+The [docs index](docs/README.md) lists the guide, the contract, the roadmap, the example files, and how to build the crate documentation. The [guide](docs/GUIDE.md) walks the examples from a run record to a recall plan. `cargo doc --no-deps --open` builds the rustdoc comments into browsable crate docs.
 
 ## Usage
 
