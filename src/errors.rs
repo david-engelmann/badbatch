@@ -12,6 +12,7 @@
 
 use thiserror::Error;
 
+/// The errors the library and the command line return.
 #[derive(Debug, Error)]
 pub enum Error {
     /// A recorded run record is malformed.

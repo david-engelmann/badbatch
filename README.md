@@ -57,6 +57,16 @@ artifact exports/report.pdf irreversible 492731e3de3cdce6740a08859ff78756a4f4cc0
 | Compare each artifact with a recorded current state as current, drifted, or missing | Read the working tree on its own |
 | Print candidate compensations for a human reviewer | Execute or approve a recall |
 
+## What it covers and what it does not
+
+| Badbatch does | Badbatch does not |
+| --- | --- |
+| Stamp the files and artifacts a recorded run left behind | Record the run itself |
+| Walk the stamp graph from one or more starts and list every downstream artifact once | Change any file or carry out a recall |
+| Report each artifact's reversibility class and its status against a recorded current state | Repair a drifted artifact or restore a missing one |
+| Print a plan of candidate compensations for a human reviewer | Approve or apply a compensation |
+| Consult recorded judgment fixtures when asked | Call a model or fetch anything from the network |
+
 ## Related tools
 
 | Tool | What it covers |
