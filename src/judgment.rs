@@ -40,10 +40,14 @@ use crate::records::CLASSES;
 use crate::stamps::{StampArtifact, is_digest};
 use crate::walk::WalkEntry;
 
+/// The lowest confidence a recorded judgment may carry and still be trusted.
 pub const CONFIDENCE_THRESHOLD: f64 = 0.6;
 
+/// The judgment point for proposing a reversibility class.
 pub const JUDGMENT_POINT: &str = "classification";
+/// The judgment point for ordering compensation candidates.
 pub const RANKING_POINT: &str = "compensation-ranking";
+/// The three named compensation candidates, in canonical order.
 pub const CANDIDATES: [&str; 3] = [
     "rebuild-from-parents",
     "remove-artifact",

@@ -32,37 +32,56 @@ pub fn class_word_refusal(source: &PyStr, owner: &str, word: &PyStr) -> Error {
     ))
 }
 
+/// One file line in a stamp, naming the path, the action, and the digest.
 #[derive(Clone, Debug, PartialEq)]
 pub struct StampFile {
+    /// The path of the file.
     pub path: PyStr,
+    /// The action, one of the three named actions.
     pub action: PyStr,
+    /// The content digest, or none when the action is `deleted`.
     pub digest: Option<PyStr>,
 }
 
+/// One artifact line in a stamp, naming the class, the digest, and the parents.
 #[derive(Clone, Debug, PartialEq)]
 pub struct StampArtifact {
+    /// The path of the artifact.
     pub path: PyStr,
+    /// The reversibility class.
     pub rev_class: PyStr,
+    /// The content digest of the artifact.
     pub digest: PyStr,
+    /// The paths this artifact derives from.
     pub parents: Vec<PyStr>,
 }
 
+/// A stamp built from one run record, ready to print or to walk.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Stamp {
+    /// The source name used in refusal lines, usually the file path.
     pub source: PyStr,
+    /// The run identifier.
     pub run: PyStr,
+    /// The agent that produced the run.
     pub agent: PyStr,
+    /// The hash of the prompt the run was given.
     pub prompt_hash: PyStr,
+    /// The model the run used.
     pub model: PyStr,
+    /// The stamped files, in print order.
     pub files: Vec<StampFile>,
+    /// The stamped artifacts, in print order.
     pub artifacts: Vec<StampArtifact>,
 }
 
 impl Stamp {
+    /// The set of file paths the stamp records.
     pub fn file_paths(&self) -> HashSet<&PyStr> {
         self.files.iter().map(|entry| &entry.path).collect()
     }
 
+    /// The stamped artifact at `path`, if the stamp carries one.
     pub fn artifact_by_path(&self, path: &PyStr) -> Option<&StampArtifact> {
         self.artifacts.iter().find(|entry| &entry.path == path)
     }

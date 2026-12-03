@@ -10,12 +10,18 @@ use crate::pytext::PyStr;
 use crate::records::{CLASSES, PathErrorKind, UNCLASSED, check_path};
 use crate::stamps::{Stamp, class_word_refusal, is_digest};
 
+/// One artifact reached by a recall walk.
 #[derive(Clone, Debug, PartialEq)]
 pub struct WalkEntry {
+    /// The artifact path.
     pub path: PyStr,
+    /// The reversibility class, either stamped or proposed.
     pub rev_class: PyStr,
+    /// The status against the recorded current state: `current`, `drifted`, or `missing`.
     pub status: PyStr,
+    /// The derivation chain from the chosen start to this artifact.
     pub chain: Vec<PyStr>,
+    /// True when the class was proposed by a trusted fixture rather than stamped.
     pub proposed: bool,
 }
 
