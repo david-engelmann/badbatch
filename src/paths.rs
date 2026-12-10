@@ -9,6 +9,34 @@
 //! fixture file messages name paths in this folded form,
 //! while refusals of a document name the path as written.
 
+use std::ffi::{OsStr, OsString};
+#[cfg(unix)]
+use std::os::unix::ffi::OsStrExt;
+
+/// Convert raw path bytes into a platform `OsString`.
+pub fn os_string_from_bytes(bytes: &[u8]) -> OsString {
+    #[cfg(unix)]
+    {
+        OsStr::from_bytes(bytes).to_os_string()
+    }
+    #[cfg(not(unix))]
+    {
+        OsString::from(String::from_utf8_lossy(bytes).into_owned())
+    }
+}
+
+/// Extract raw bytes from a platform `OsStr`.
+pub fn os_str_to_bytes(value: &OsStr) -> Vec<u8> {
+    #[cfg(unix)]
+    {
+        value.as_bytes().to_vec()
+    }
+    #[cfg(not(unix))]
+    {
+        value.to_string_lossy().into_owned().into_bytes()
+    }
+}
+
 /// The folded form of a path, as bytes.
 pub fn py_path_folded(path: &[u8]) -> Vec<u8> {
     if path.is_empty() {
