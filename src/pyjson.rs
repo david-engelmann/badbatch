@@ -35,13 +35,19 @@ pub const MAX_INT_DIGITS: usize = 4300;
 /// A JSON value in the oracle reader's model.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Value {
+    /// JSON null.
     Null,
+    /// A JSON boolean.
     Bool(bool),
     /// An integer, held as its canonical decimal text.
     Int(String),
+    /// A JSON number that is not an integer, including the non-finite literals.
     Float(f64),
+    /// A JSON string, kept in the same code-point model the oracle uses.
     Str(PyStr),
+    /// A JSON array.
     Array(Vec<Value>),
+    /// A JSON object, as a list of pairs so first-seen field order is kept.
     Object(Vec<(PyStr, Value)>),
 }
 
@@ -105,7 +111,9 @@ impl Value {
 /// a ceiling the oracle never caught.
 #[derive(Debug)]
 pub enum LoadsError {
+    /// The document is not valid JSON under the oracle's grammar.
     Invalid,
+    /// The reader hit a ceiling the oracle never caught. The string is the line to print.
     Uncaught(String),
 }
 

@@ -6,9 +6,13 @@ use sha2::{Digest, Sha256};
 use crate::errors::{Error, Result};
 use crate::pytext::{PyStr, py_repr};
 
+/// The three actions a run may record for a file it touched.
 pub const ACTIONS: [&str; 3] = ["created", "modified", "deleted"];
+/// The three named reversibility classes an artifact may carry.
 pub const CLASSES: [&str; 3] = ["reversible", "reversible-with-compensation", "irreversible"];
+/// The class word for an artifact that carries no named class yet.
 pub const UNCLASSED: &str = "unclassed";
+/// The four header fields a run record and a stamp both carry, in order.
 pub const HEADER_FIELDS: [&str; 4] = ["run", "agent", "prompt-hash", "model"];
 
 /// The digest of recorded content, SHA-256 over one newline
@@ -22,29 +26,46 @@ pub fn content_digest(lines: &[PyStr]) -> String {
     format!("{:x}", digest.finalize())
 }
 
+/// One file a run recorded that it touched.
 #[derive(Clone, Debug, PartialEq)]
 pub struct FileEntry {
+    /// The path of the file.
     pub path: PyStr,
+    /// The action, one of [`ACTIONS`].
     pub action: PyStr,
+    /// The recorded content lines, or none when the action is `deleted`.
     pub content: Option<Vec<PyStr>>,
 }
 
+/// One artifact a run recorded that it produced.
 #[derive(Clone, Debug, PartialEq)]
 pub struct ArtifactEntry {
+    /// The path of the artifact.
     pub path: PyStr,
+    /// The paths this artifact derives from.
     pub parents: Vec<PyStr>,
+    /// The reversibility class, or [`UNCLASSED`].
     pub rev_class: PyStr,
+    /// The recorded content lines of the artifact.
     pub content: Vec<PyStr>,
 }
 
+/// A parsed run record, the text one run left about its own work.
 #[derive(Clone, Debug, PartialEq)]
 pub struct RunRecord {
+    /// The source name used in refusal lines, usually the file path.
     pub source: PyStr,
+    /// The run identifier.
     pub run: PyStr,
+    /// The agent that produced the run.
     pub agent: PyStr,
+    /// The hash of the prompt the run was given.
     pub prompt_hash: PyStr,
+    /// The model the run used.
     pub model: PyStr,
+    /// The files the run recorded that it touched.
     pub files: Vec<FileEntry>,
+    /// The artifacts the run recorded that it produced.
     pub artifacts: Vec<ArtifactEntry>,
 }
 
@@ -52,8 +73,11 @@ pub struct RunRecord {
 /// default, stamps and states under their own classes.
 #[derive(Clone, Copy, PartialEq)]
 pub enum PathErrorKind {
+    /// Refuse under the run-record error class.
     Record,
+    /// Refuse under the stamp error class.
     Stamp,
+    /// Refuse under the current-state error class.
     State,
 }
 

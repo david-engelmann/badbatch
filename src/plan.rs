@@ -51,19 +51,29 @@ pub fn candidates_for(rev_class: &PyStr, status: &PyStr) -> Result<Vec<&'static 
     )))
 }
 
+/// One compensation candidate in a plan, with a trusted score when one is known.
 #[derive(Clone, Debug, PartialEq)]
 pub struct PlannedCompensation {
+    /// The candidate name, one of the three named compensations.
     pub name: String,
+    /// The trusted recorded score, if a fixture covered this candidate.
     pub score: Option<f64>,
 }
 
+/// One artifact in a printed plan, with the walk's findings and its candidates.
 #[derive(Clone, Debug, PartialEq)]
 pub struct PlanEntry {
+    /// The artifact path.
     pub path: PyStr,
+    /// The reversibility class, either stamped or proposed.
     pub rev_class: PyStr,
+    /// The status against the recorded current state: `current`, `drifted`, or `missing`.
     pub status: PyStr,
+    /// The derivation chain from the chosen start to this artifact.
     pub chain: Vec<PyStr>,
+    /// True when the class was proposed by a trusted fixture rather than stamped.
     pub proposed: bool,
+    /// The candidate compensations, already ordered for printing.
     pub compensations: Vec<PlannedCompensation>,
 }
 

@@ -6,6 +6,8 @@ Badbatch is a command line tool that works from recorded files. The stamp comman
 
 [![CI](https://github.com/david-engelmann/badbatch/actions/workflows/ci.yml/badge.svg)](https://github.com/david-engelmann/badbatch/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+![badbatch stamping a run record, then recalling everything downstream of src/report.py](docs/media/quickstart.svg)
+
 ```console
 $ ./target/debug/badbatch recall examples/stamp.txt examples/current-state.txt src/report.py
 recall src/report.py
@@ -46,6 +48,29 @@ artifact dist/bundle.zip irreversible 41d4b860f08961637c13f18670cb5585d1be4f597f
 artifact docs/summary.md reversible-with-compensation 684303e5b6aaf5323aabb483b393463bc530a990b1e1d0d706b082d7acb70594 derived-from build/report.html
 artifact exports/report.pdf irreversible 492731e3de3cdce6740a08859ff78756a4f4cc00ce16d5e829823bc4dcf5ee4f derived-from docs/summary.md
 ```
+
+## What it covers and what it does not
+
+| Badbatch does | Badbatch does not |
+| --- | --- |
+| Stamp each file a recorded run touched with its action and content digest, or none for a deleted file, and each artifact with its class, digest, and parents | Watch a live run or record it as it happens |
+| Walk the stamp graph and list every downstream artifact once, with its chain | Guess at links the stamp does not record |
+| Sort each artifact into reversible, reversible with compensation, or irreversible | Change, delete, or restore any file |
+| Compare each artifact with a recorded current state as current, drifted, or missing | Read the working tree on its own |
+| Print candidate compensations for a human reviewer | Execute or approve a recall |
+
+## Related tools
+
+| Tool | What it covers |
+| --- | --- |
+| [flighttape](https://github.com/david-engelmann/flighttape) | Records the agent run itself as one tape of events, tool calls, diffs, spend, timings, and outcome |
+| [secondtake](https://github.com/david-engelmann/secondtake) | Compares runs from before and after a setup change and proposes keep, tune, or revert |
+| [paperproof](https://github.com/david-engelmann/paperproof) | Checks an agent's work report against the evidence it cites |
+| [recognitio](https://github.com/david-engelmann/recognitio) | Pulls a pull request or commit range into one verified review packet |
+
+## Documentation
+
+The [docs index](docs/README.md) lists the guide, the contract, the roadmap, the example files, and how to build the crate documentation. The [guide](docs/GUIDE.md) walks the examples from a run record to a recall plan. `cargo doc --no-deps --open` builds the rustdoc comments into browsable crate docs.
 
 ## Usage
 
