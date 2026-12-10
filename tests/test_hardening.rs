@@ -14,10 +14,10 @@
 mod common;
 
 use std::collections::HashMap;
-use std::os::unix::ffi::OsStrExt;
 
 use badbatch::errors::Error;
 use badbatch::judgment::{FixturePlayer, JudgmentSource, check_answer, trusted, validate_fixture};
+use badbatch::paths::os_str_to_bytes;
 use badbatch::pyjson::Value;
 use badbatch::pytext::PyStr;
 use badbatch::records::parse_run_record;
@@ -222,7 +222,7 @@ fn fixture_text(first_kind: &str, last_kind: &str) -> String {
 fn a_fixture_with_a_duplicated_kind_field_is_judged_on_the_last_kind() {
     let dir = common::test_dir("hardening-duplicate");
     common::write(&dir, "duplicated.json", &fixture_text("score", "choice"));
-    let player = FixturePlayer::load(dir.as_os_str().as_bytes()).expect("player");
+    let player = FixturePlayer::load(&os_str_to_bytes(dir.as_os_str())).expect("player");
     let request = obj(vec![
         ("artifact", s("build/report.html")),
         ("parents", Value::Array(vec![s("src/report.py")])),
@@ -238,7 +238,7 @@ fn a_fixture_with_a_duplicated_kind_field_is_judged_on_the_last_kind() {
 fn a_fixture_whose_last_duplicated_kind_is_invalid_is_refused() {
     let dir = common::test_dir("hardening-duplicate-bad");
     common::write(&dir, "duplicated.json", &fixture_text("choice", "score"));
-    let err = FixturePlayer::load(dir.as_os_str().as_bytes())
+    let err = FixturePlayer::load(&os_str_to_bytes(dir.as_os_str()))
         .expect_err("last kind score at the classification point refuses");
     assert!(matches!(err, Error::Judgment(_)), "{err:?}");
 }
@@ -278,7 +278,7 @@ fn fixtures_differing_only_in_a_surrogate_code_point_both_load() {
         "two.json",
         &surrogate_fixture("\\ufffd", "irreversible"),
     );
-    let player = FixturePlayer::load(dir.as_os_str().as_bytes()).expect("player");
+    let player = FixturePlayer::load(&os_str_to_bytes(dir.as_os_str())).expect("player");
     let request_for = |escape: &str| {
         badbatch::pyjson::loads(&py(&format!(
             "{{\"artifact\": \"build/{escape}.html\", \
