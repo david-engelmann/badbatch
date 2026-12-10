@@ -1,20 +1,18 @@
 # Examples
 
-These files are one synthetic session. A run record, the stamp printed
-from it, a recorded current state, and the recall and plan produced
-from src/report.py. Run every command from the repository root after
-`cargo build`. The output shown here is captured from a real run.
-The [guide](../docs/GUIDE.md) walks the same files at more length.
+These files capture one complete synthetic session (`run-0013`) covering a run record, its normalized stamp, a workspace current-state snapshot, and the resulting recall and remediation plan from `src/report.py`. Run every command below from the repository root after `cargo build`, or run the Rust API walkthrough via `cargo run --example quickstart`. See [`docs/GUIDE.md`](../docs/GUIDE.md) for a longer step-by-step tour.
 
-| File | What it holds |
+| File | Purpose |
 | --- | --- |
-| [run-record.txt](run-record.txt) | The recorded text one synthetic run left behind |
-| [stamp.txt](stamp.txt) | The stamp the stamp command prints for that run record |
-| [current-state.txt](current-state.txt) | A recorded list of the digests the paths carry now |
-| [recall.txt](recall.txt) | The recall walk from src/report.py |
-| [plan.txt](plan.txt) | The plan from src/report.py |
+| [run-record.txt](run-record.txt) | Raw recorded stream from one synthetic agent run |
+| [stamp.txt](stamp.txt) | Normalized manifest printed by `badbatch stamp` |
+| [current-state.txt](current-state.txt) | Snapshot of SHA-256 digests currently present on disk |
+| [recall.txt](recall.txt) | Blast-radius recall walk starting from `src/report.py` |
+| [plan.txt](plan.txt) | Operator review plan starting from `src/report.py` |
+| [quickstart.rs](quickstart.rs) | Embedded Rust library usage demonstrating core crate functions |
+| [bench.rs](bench.rs) | Release-mode latency and throughput harness |
 
-The stamp names four files and five artifacts.
+## Stamping four files and five artifacts
 
 ```console
 $ ./target/debug/badbatch stamp examples/run-record.txt
@@ -33,11 +31,9 @@ artifact docs/summary.md reversible-with-compensation 684303e5b6aaf5323aabb483b3
 artifact exports/report.pdf irreversible 492731e3de3cdce6740a08859ff78756a4f4cc00ce16d5e829823bc4dcf5ee4f derived-from docs/summary.md
 ```
 
-## Walks that the guide does not already show
+## Leaf and deleted file starts
 
-A start can be a stamped file that no artifact derives from. The walk
-lists no artifacts and exits 0. The same holds for the deleted file
-src/legacy.py.
+A start path can be any stamped file entry with zero downstream dependents (`src/notes.txt`), or even a file deleted by the run (`src/legacy.py`). Both print the start header with zero artifact lines and exit with status `0`.
 
 ```console
 $ ./target/debug/badbatch recall examples/stamp.txt examples/current-state.txt src/notes.txt
@@ -49,8 +45,9 @@ $ ./target/debug/badbatch recall examples/stamp.txt examples/current-state.txt s
 recall src/legacy.py
 ```
 
-The plan for src/report.py is also committed as plan.txt. A measured
-run prints the same bytes and exits 0.
+## Candidate compensation plan
+
+Running `badbatch plan` reproduces [plan.txt](plan.txt) byte-for-byte with exit status `0`, leaving remediation decisions strictly to human sign-off.
 
 ```console
 $ ./target/debug/badbatch plan examples/stamp.txt examples/current-state.txt src/report.py

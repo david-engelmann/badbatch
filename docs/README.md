@@ -1,10 +1,11 @@
 # Documentation
 
-- [BRIEF.md](BRIEF.md) is a short talking point that states the problem, why a recall walk matters now, how the tool works, and the results of running the committed example session.
-- [GUIDE.md](GUIDE.md) walks the committed examples from a run record to a recall plan, with the real output of every command.
-- `cargo doc --no-deps --open` builds the crate documentation from the rustdoc comments on every public item.
-- [media/quickstart.svg](media/quickstart.svg) is the terminal capture at the top of the repository README. It was rendered from a real run of `./target/debug/badbatch stamp examples/run-record.txt` and `./target/debug/badbatch recall examples/stamp.txt examples/current-state.txt src/report.py` after `cargo build`. A seat test forbids Python files in the tree, so no renderer script is checked in.
-- [CONTRACT.md](../CONTRACT.md) is the specification. It states the run record, stamp, and current state formats and every rule of the walk as obligations that can fail.
-- [ROADMAP.md](../ROADMAP.md) records where judgment may enter the tool and where it may not.
-- [examples/README.md](../examples/README.md) indexes the synthetic session and additional captured walks.
-- [fixtures/](../fixtures/) and [fixtures-ranking/](../fixtures-ranking/) hold the recorded judgment fixtures the `--fixtures` option reads.
+- [BRIEF.md](BRIEF.md) states the provenance problem, why a product-style recall walk matters, how the stages fit together, and measured outputs on the committed session.
+- [GUIDE.md](GUIDE.md) walks the committed synthetic examples from a run record to a reviewed compensation plan with captured CLI output.
+- [Operator Handbook](../book/src/README.md) provides the twelve-chapter reference compiled with `mdBook` alongside the live [Recall Graph Studio](../playground/web/index.html).
+- [media/demo.gif](media/demo.gif) and [assets/hero-dark.svg](assets/hero-dark.svg) are rendered by [`tools/render_assets`](../tools/render_assets/Cargo.toml) directly from real `./target/debug/badbatch` runs and verified for byte determinism in CI.
+- [CONTRACT.md](../CONTRACT.md) is the formal specification stating every record rule, sort order, trust bound, and CLI exit code.
+- [ROADMAP.md](../ROADMAP.md) documents the boundary between deterministic provenance walks and bounded offline judgment fixtures.
+- [examples/README.md](../examples/README.md) indexes the committed synthetic session and quickstart library examples.
+- [fixtures/](../fixtures/) and [fixtures-ranking/](../fixtures-ranking/) hold the recorded synthetic judgment fixtures read by `--fixtures`.
+- `cargo doc --no-deps --open` builds the full Rust API documentation from the crate docstrings.

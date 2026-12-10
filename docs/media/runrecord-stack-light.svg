@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 260" width="1080" height="260" role="img" aria-label="badbatch boundary between run recording and recall execution">
+  <rect x="0" y="0" width="1080" height="260" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="32" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="13" font-weight="700" fill="#0d9488">CLEAR ARCHITECTURAL BOUNDARY · RECORD VS STAMP VS EXECUTE (light)</text>
+
+  <rect x="32" y="68" width="308" height="162" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="52" y="96" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="12" font-weight="700" fill="#475569">UPSTREAM · FLIGHTTAPE</text>
+  <text x="52" y="124" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a">Records Live Agent Runs</text>
+  <text x="52" y="152" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" fill="#475569">Captures run ID, agent, prompt hash,</text>
+  <text x="52" y="172" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" fill="#475569">touched files, and derived artifacts</text>
+  <text x="52" y="192" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" fill="#475569">into a plain run-record stream.</text>
+  <text x="52" y="216" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="11.5" fill="#475569">run-record.txt</text>
+
+  <path d="M 346 149 L 382 149" fill="none" stroke="#0284c7" stroke-width="2.8" stroke-linecap="round"/>
+
+  <rect x="386" y="64" width="322" height="170" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2"/>
+  <text x="406" y="94" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="12" font-weight="700" fill="#0284c7">THIS CRATE · BADBATCH</text>
+  <text x="406" y="122" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a">Stamps, Walks, and Plans</text>
+  <text x="406" y="150" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" fill="#0f172a">Pure read-only analysis of what runs</text>
+  <text x="406" y="170" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" fill="#0f172a">left behind. Computes blast radius and</text>
+  <text x="406" y="190" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" fill="#0f172a">ranked compensations per artifact.</text>
+  <text x="406" y="218" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="11.5" fill="#0284c7">stamp · recall · plan · validate · graph</text>
+
+  <path d="M 714 149 L 750 149" fill="none" stroke="#d97706" stroke-width="2.8" stroke-linecap="round"/>
+
+  <rect x="754" y="68" width="294" height="162" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>
+  <text x="774" y="96" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="12" font-weight="700" fill="#d97706">DOWNSTREAM · HUMAN / CI</text>
+  <text x="774" y="124" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a">Approves and Remediates</text>
+  <text x="774" y="152" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" fill="#475569">Reviews quarantined outputs and</text>
+  <text x="774" y="172" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" fill="#475569">irreversible dependencies before</text>
+  <text x="774" y="192" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" fill="#475569">touching any production filesystem.</text>
+  <text x="774" y="216" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="11.5" fill="#d97706">plan.txt / mcp / ci gate</text>
+</svg>

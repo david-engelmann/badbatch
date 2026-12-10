@@ -94,14 +94,53 @@ fn the_agents_canonical_block_is_present() {
 }
 
 #[test]
-fn the_readme_status_reports_the_round_count() {
-    let text = read("README.md");
-    let counts = round_counts(&text);
-    assert_eq!(
-        counts,
-        ["82"],
-        "README status must report exactly one closed round count and it must be 82 of 100"
-    );
+fn no_round_ledger_in_public_docs() {
+    let root = root();
+    let mut paths = vec![
+        root.join("README.md"),
+        root.join("docs/README.md"),
+        root.join("docs/GUIDE.md"),
+        root.join("docs/BRIEF.md"),
+        root.join("examples/README.md"),
+    ];
+    if root.join("book/src").exists() {
+        let mut book_docs = Vec::new();
+        for entry in std::fs::read_dir(root.join("book/src")).expect("read book/src") {
+            let path = entry.expect("entry").path();
+            if path.extension().and_then(|e| e.to_str()) == Some("md") {
+                book_docs.push(path);
+            }
+        }
+        assert!(
+            book_docs.len() >= 14,
+            "expected SUMMARY.md, README.md, and 12 chapters in book/src"
+        );
+        paths.extend(book_docs);
+    }
+    for path in paths {
+        let rel = path
+            .strip_prefix(&root)
+            .expect("under root")
+            .to_string_lossy()
+            .into_owned();
+        let text = std::fs::read_to_string(&path).expect("read doc");
+        assert!(
+            round_counts(&text).is_empty(),
+            "{rel} still carries Closed rounds ledger text"
+        );
+        let has_round_landed = text.match_indices("Round ").any(|(idx, _)| {
+            let after = &text[idx + "Round ".len()..];
+            let digits: String = after
+                .chars()
+                .take_while(|c| is_decimal(*c as u32))
+                .collect();
+            !digits.is_empty() && after[digits.len()..].starts_with(" landed")
+        });
+        assert!(
+            !has_round_landed,
+            "{rel} still carries Round N landed ledger prose"
+        );
+    }
 }
 
 /// Every digit run in a "Closed rounds N of 100" phrase whose
@@ -140,7 +179,14 @@ fn the_description_stands_on_every_surface() {
     let readme = read("README.md");
     let lede = readme
         .lines()
-        .find(|line| !line.is_empty() && !line.starts_with('#'))
+        .map(str::trim)
+        .find(|line| {
+            !line.is_empty()
+                && !line.starts_with('#')
+                && !line.starts_with('<')
+                && !line.starts_with("![")
+                && !line.starts_with("[![")
+        })
         .expect("the README carries a lede line");
     assert_eq!(lede, DESCRIPTION, "the README lede must be the description");
     let manifest = read("Cargo.toml");

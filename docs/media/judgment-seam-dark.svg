@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 280" width="1080" height="280" role="img" aria-label="badbatch fail-closed judgment seam">
+  <rect x="0" y="0" width="1080" height="280" rx="16" fill="#0b101b" stroke="#293548" stroke-width="1.5"/>
+  <text x="32" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="13" font-weight="700" fill="#f59e0b">THE JUDGMENT SEAM · FAIL-CLOSED OFFLINE FIXTURE CONTRACT (dark)</text>
+
+  <rect x="32" y="68" width="318" height="180" rx="12" fill="#131c2e" stroke="#293548" stroke-width="1.5"/>
+  <text x="52" y="98" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="12" font-weight="700" fill="#38bdf8">REQUEST TO FIXTURE PLAYER</text>
+  <text x="52" y="128" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#f8fafc">Two Bounded Judgment Points</text>
+  <text x="52" y="156" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="12" fill="#94a3b8">1. classification (unclassed)</text>
+  <text x="52" y="178" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="12" fill="#94a3b8">2. compensation-ranking</text>
+  <text x="52" y="206" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12.5" fill="#94a3b8">Recorded files validated strictly by</text>
+  <text x="52" y="226" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12.5" fill="#94a3b8">canonical JSON key and numeric checks.</text>
+
+  <path d="M 356 126 L 396 126 M 356 196 L 396 196" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+
+  <rect x="402" y="68" width="314" height="82" rx="12" fill="#0d2e2b" stroke="#14b8a6" stroke-width="1.8"/>
+  <text x="422" y="96" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="12" font-weight="700" fill="#14b8a6">CONFIDENCE &gt;= 0.60</text>
+  <text x="422" y="120" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#ccfbf1">Trusted Proposal or Score</text>
+  <text x="422" y="139" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="11.5" fill="#ccfbf1">prints "(proposed)" or "score X.XX"</text>
+
+  <rect x="402" y="166" width="314" height="82" rx="12" fill="#3b1219" stroke="#ef4444" stroke-width="1.8"/>
+  <text x="422" y="194" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="12" font-weight="700" fill="#ef4444">ABSTAIN · CONF &lt; 0.60 · BAD SHAPE</text>
+  <text x="422" y="218" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#fee2e2">Fail-Closed Refusal (Exit 2)</text>
+  <text x="422" y="237" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="11.5" fill="#fee2e2">refuses unclassed walk before output</text>
+
+  <path d="M 722 158 L 760 158" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+
+  <rect x="766" y="68" width="282" height="180" rx="12" fill="#131c2e" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="786" y="98" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="12" font-weight="700" fill="#38bdf8">NEVER MUTATES INPUTS</text>
+  <text x="786" y="128" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#f8fafc">Provenance Stays Pure</text>
+  <text x="786" y="158" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" fill="#94a3b8">Proposed classes and scores never</text>
+  <text x="786" y="178" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" fill="#94a3b8">write back into stamp files.</text>
+  <text x="786" y="204" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" fill="#94a3b8">Offline, replayable, zero live LLM</text>
+  <text x="786" y="224" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" fill="#94a3b8">calls during recall or planning.</text>
+</svg>
