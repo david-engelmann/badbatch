@@ -1,0 +1,10 @@
+[package]
+name = "badbatch-render-assets"
+version = "0.2.0"
+edition = "2024"
+publish = false
+description = "Deterministic SVG generator and PNG/GIF asset renderer for badbatch."
+license = "MIT"
+
+[workspace]
+members = ["."]
