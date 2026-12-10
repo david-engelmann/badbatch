@@ -50,6 +50,7 @@ use badbatch::errors::Error;
 use badbatch::format_json::{format_plan_json, format_recall_json, format_stamp_json};
 use badbatch::graph::{GraphFormat, build_recall_graph, format_graph};
 use badbatch::judgment::FixturePlayer;
+use badbatch::mcp::{format_mcp_config, serve_stdio};
 use badbatch::paths::{os_str_to_bytes, os_string_from_bytes, py_path_folded};
 use badbatch::plan::{build_plan_multi, format_plan_multi};
 use badbatch::pytext::{PyStr, is_decimal};
@@ -107,6 +108,22 @@ enum Commands {
         about = "Print shell completions for bash, zsh, fish, or powershell."
     )]
     Completions(CompletionsArgs),
+    #[command(
+        name = "mcp",
+        about = "Run the read-only local Model Context Protocol stdio server."
+    )]
+    Mcp,
+    #[command(
+        name = "mcp-config",
+        about = "Print copy-ready MCP configuration for Claude, Codex, Cursor, or Gemini."
+    )]
+    McpConfig(McpConfigArgs),
+}
+
+#[derive(Args)]
+struct McpConfigArgs {
+    #[arg(help = "Target client (claude-code, claude-desktop, codex, cursor, or gemini).")]
+    client: Option<String>,
 }
 
 #[derive(Clone, Copy, ValueEnum)]
@@ -1129,10 +1146,26 @@ fn run_completions(args: CompletionsArgs) -> ExitCode {
     }
 }
 
+fn run_mcp() -> ExitCode {
+    let stdin = std::io::stdin();
+    let stdout = std::io::stdout();
+    match serve_stdio(stdin.lock(), stdout.lock()) {
+        Ok(_) => ExitCode::SUCCESS,
+        Err(msg) => answer_error_line(&format!("error: {msg}\n"), 2),
+    }
+}
+
+fn run_mcp_config(args: McpConfigArgs) -> ExitCode {
+    match format_mcp_config(args.client.as_deref()) {
+        Ok(cfg) => print_document(&cfg),
+        Err(msg) => answer_error_line(&format!("error: {msg}\n"), 2),
+    }
+}
+
 fn is_launch_subcommand(token: &OsStr) -> bool {
     matches!(
         os_str_to_bytes(token).as_slice(),
-        b"validate" | b"graph" | b"completions"
+        b"validate" | b"graph" | b"completions" | b"mcp" | b"mcp-config"
     )
 }
 
@@ -1155,6 +1188,8 @@ fn run() -> ExitCode {
                 Some(Commands::Validate(args)) => run_validate(args),
                 Some(Commands::Graph(args)) => run_graph(args),
                 Some(Commands::Completions(args)) => run_completions(args),
+                Some(Commands::Mcp) => run_mcp(),
+                Some(Commands::McpConfig(args)) => run_mcp_config(args),
                 _ => ExitCode::from(2),
             },
             Err(error) => answer_clap_error(error),
@@ -1309,7 +1344,7 @@ mod tests {
     #[test]
     fn every_help_short_is_the_letter_h() {
         let shorts = derived_help_shorts();
-        assert_eq!(shorts.len(), 7);
+        assert_eq!(shorts.len(), 9);
         assert!(shorts.iter().all(|short| *short == Some('h')));
     }
 

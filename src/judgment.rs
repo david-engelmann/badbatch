@@ -465,6 +465,40 @@ impl FixturePlayer {
         Ok(FixturePlayer { answers })
     }
 
+    /// Load validated fixture pairs from in-memory `(name, json_text)` entries.
+    pub fn from_json_pairs(pairs: &[(&str, &str)]) -> Result<FixturePlayer> {
+        let mut sorted: Vec<(&str, &str)> = pairs.to_vec();
+        sorted.sort_by(|left, right| left.0.cmp(right.0));
+        let mut answers: HashMap<String, Value> = HashMap::new();
+        for (name, text) in sorted {
+            let data = loads(&PyStr::from_str(text)).map_err(|error| match error {
+                LoadsError::Invalid => {
+                    Error::Judgment(format!("fixture file is not valid JSON, {name}"))
+                }
+                LoadsError::Uncaught(line) => Error::Uncaught(line),
+            })?;
+            let pair = validate_fixture(&data, &format!("fixture {name}"))?;
+            let key = request_key(
+                pair.get("request").expect("a validated request"),
+                pair.get("judgment_point")
+                    .and_then(|point| point.as_str())
+                    .expect("a validated point")
+                    .to_display()
+                    .as_str(),
+            );
+            if answers.contains_key(&key) {
+                return Err(Error::Judgment(format!(
+                    "fixture {name} records the same request as an earlier fixture"
+                )));
+            }
+            answers.insert(
+                key,
+                pair.get("response").expect("a validated response").clone(),
+            );
+        }
+        Ok(FixturePlayer { answers })
+    }
+
     fn answer(&self, point: &str, request: &Value) -> Option<Value> {
         self.answers.get(&request_key(request, point)).cloned()
     }
