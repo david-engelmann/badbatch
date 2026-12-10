@@ -27,13 +27,10 @@
 //! nothing else.
 
 use std::collections::HashMap;
-use std::ffi::OsStr;
-#[cfg(unix)]
-use std::os::unix::ffi::OsStrExt;
 use std::path::Path;
 
 use crate::errors::{Error, Result};
-use crate::paths::py_path_folded;
+use crate::paths::{os_str_to_bytes, os_string_from_bytes, py_path_folded};
 use crate::pyjson::{LoadsError, Value, dumps_canonical, loads, py_value_repr};
 use crate::pytext::{PyStr, py_repr};
 use crate::records::CLASSES;
@@ -360,7 +357,7 @@ pub fn validate_fixture(data: &Value, source: &str) -> Result<Value> {
     Ok(data.clone())
 }
 
-fn request_key(request: &Value, point: &str) -> String {
+pub(crate) fn request_key(request: &Value, point: &str) -> String {
     let envelope = Value::Object(vec![
         (PyStr::from_str("point"), Value::Str(PyStr::from_str(point))),
         (PyStr::from_str("request"), request.clone()),
@@ -377,7 +374,8 @@ fn request_key(request: &Value, point: &str) -> String {
 pub fn load_fixture_file(path_bytes: &[u8], name: &PyStr) -> Result<Value> {
     let folded = py_path_folded(path_bytes);
     let display = PyStr::from_surrogateescape(&folded);
-    let bytes = std::fs::read(OsStr::from_bytes(&folded))
+    let os_path = os_string_from_bytes(&folded);
+    let bytes = std::fs::read(&os_path)
         .map_err(|_| Error::Judgment(format!("fixture file cannot be read, {display}")))?;
     let text = String::from_utf8(bytes)
         .map_err(|_| Error::Judgment(format!("fixture file is not valid UTF-8, {display}")))?;
@@ -411,7 +409,8 @@ impl FixturePlayer {
         // empty path as the single dot, while a refusal still
         // names the path as written.
         let directory_folded = py_path_folded(directory_bytes);
-        let directory = Path::new(OsStr::from_bytes(&directory_folded));
+        let directory_os = os_string_from_bytes(&directory_folded);
+        let directory = Path::new(&directory_os);
         if !directory.is_dir() {
             return Err(Error::Judgment(format!(
                 "fixtures directory cannot be read, {directory_display}"
@@ -424,7 +423,7 @@ impl FixturePlayer {
         if let Ok(entries) = std::fs::read_dir(directory) {
             for entry in entries.flatten() {
                 let name = entry.file_name();
-                let name_bytes = name.as_bytes().to_vec();
+                let name_bytes = os_str_to_bytes(&name);
                 if name_bytes.ends_with(b".json") {
                     names.push(name_bytes);
                 }

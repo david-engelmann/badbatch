@@ -43,17 +43,21 @@ use std::io::Write;
 use std::process::ExitCode;
 
 use anyhow::Error as AnyError;
-use clap::{Args, CommandFactory, Parser, Subcommand};
-#[cfg(unix)]
-use std::os::unix::ffi::OsStrExt;
+use clap::{Args, CommandFactory, Parser, Subcommand, ValueEnum};
 
+use badbatch::completions::generate_completions;
 use badbatch::errors::Error;
+use badbatch::format_json::{format_plan_json, format_recall_json, format_stamp_json};
+use badbatch::graph::{GraphFormat, build_recall_graph, format_graph};
 use badbatch::judgment::FixturePlayer;
-use badbatch::paths::py_path_folded;
+use badbatch::paths::{os_str_to_bytes, os_string_from_bytes, py_path_folded};
 use badbatch::plan::{build_plan_multi, format_plan_multi};
 use badbatch::pytext::{PyStr, is_decimal};
 use badbatch::records::parse_run_record;
 use badbatch::stamps::{build_stamp, format_stamp, parse_stamp};
+use badbatch::validate::{
+    validate_fixtures_dir, validate_record_text, validate_stamp_text, validate_state_text,
+};
 use badbatch::walk::{format_recall_multi, parse_current_state, recall_walk_multi, start_refusal};
 
 #[derive(Parser)]
@@ -88,6 +92,70 @@ enum Commands {
         infer_long_args = true
     )]
     Plan(PlanArgs),
+    #[command(
+        name = "validate",
+        about = "Validate a recorded run record, stamp, current state, or fixture directory."
+    )]
+    Validate(ValidateArgs),
+    #[command(
+        name = "graph",
+        about = "Render a recall blast-radius graph as Mermaid, Graphviz DOT, or JSON."
+    )]
+    Graph(GraphArgs),
+    #[command(
+        name = "completions",
+        about = "Print shell completions for bash, zsh, fish, or powershell."
+    )]
+    Completions(CompletionsArgs),
+}
+
+#[derive(Clone, Copy, ValueEnum)]
+enum CliValidateKind {
+    Record,
+    Stamp,
+    State,
+    Fixtures,
+}
+
+#[derive(Args)]
+struct ValidateArgs {
+    #[arg(value_enum)]
+    kind: CliValidateKind,
+    path: OsString,
+    #[arg(long = "json", help = "Print validation summary as JSON.")]
+    json: bool,
+}
+
+#[derive(Clone, Copy, ValueEnum)]
+enum CliGraphFormat {
+    Mermaid,
+    Dot,
+    Json,
+}
+
+#[derive(Args)]
+struct GraphArgs {
+    stamp: OsString,
+    state: OsString,
+    #[arg(required = true)]
+    file: Vec<OsString>,
+    #[arg(
+        long = "fixtures",
+        help = "Directory of recorded judgment fixtures that may propose classes for unclassed artifacts."
+    )]
+    fixtures: Option<OsString>,
+    #[arg(
+        long = "format",
+        value_enum,
+        default_value = "mermaid",
+        help = "Graph output format."
+    )]
+    format: CliGraphFormat,
+}
+
+#[derive(Args)]
+struct CompletionsArgs {
+    shell: String,
 }
 
 #[derive(Args)]
@@ -174,7 +242,13 @@ struct SubcommandSpec {
 fn subcommand_specs() -> Vec<SubcommandSpec> {
     Cli::command()
         .get_subcommands()
-        .map(|sub| {
+        .filter_map(|sub| {
+            let cmd = match sub.get_name() {
+                "stamp" => Cmd::Stamp,
+                "recall" => Cmd::Recall,
+                "plan" => Cmd::Plan,
+                _ => return None,
+            };
             let mut value_flags: Vec<String> = Vec::new();
             let mut longs: Vec<String> = Vec::new();
             for arg in sub.get_arguments() {
@@ -189,18 +263,12 @@ fn subcommand_specs() -> Vec<SubcommandSpec> {
                     value_flags.push(name);
                 }
             }
-            let cmd = match sub.get_name() {
-                "stamp" => Cmd::Stamp,
-                "recall" => Cmd::Recall,
-                "plan" => Cmd::Plan,
-                _ => unreachable!("the derive model declares three subcommands"),
-            };
-            SubcommandSpec {
+            Some(SubcommandSpec {
                 name: sub.get_name().to_string(),
                 cmd,
                 value_flags,
                 longs,
-            }
+            })
         })
         .collect()
 }
@@ -223,7 +291,7 @@ fn root_longs() -> Vec<String> {
 /// classification reads the same string the Python parser
 /// read.
 fn points_of(token: &OsStr) -> Vec<u32> {
-    PyStr::from_surrogateescape(token.as_bytes()).0
+    PyStr::from_surrogateescape(&os_str_to_bytes(token)).0
 }
 
 /// Whether a body of code points reads as a negative number
@@ -333,13 +401,15 @@ fn help_read(points: &[u32], token: &OsStr, longs: &[String]) -> HelpRead {
         return match points.get(2) {
             None => HelpRead::Fire,
             Some(0x3D) => {
+                let raw = os_str_to_bytes(token);
                 let mut replacement = OsString::from("--help=");
-                replacement.push(OsStr::from_bytes(token.as_bytes().get(3..).unwrap_or(&[])));
+                replacement.push(os_string_from_bytes(raw.get(3..).unwrap_or(&[])));
                 HelpRead::Refuse(replacement)
             }
             Some(0x2D) => {
+                let raw = os_str_to_bytes(token);
                 let mut replacement = OsString::from("--help=");
-                replacement.push(OsStr::from_bytes(token.as_bytes().get(2..).unwrap_or(&[])));
+                replacement.push(os_string_from_bytes(raw.get(2..).unwrap_or(&[])));
                 HelpRead::Refuse(replacement)
             }
             Some(_) => HelpRead::Fire,
@@ -382,8 +452,9 @@ fn flag_read(points: &[u32], token: &OsStr, spec: &SubcommandSpec) -> FlagRead {
     if matched.len() != 1 {
         return FlagRead::No;
     }
-    match token.as_bytes().iter().position(|byte| *byte == b'=') {
-        Some(at) => FlagRead::Joined(OsStr::from_bytes(&token.as_bytes()[at + 1..]).to_os_string()),
+    let raw = os_str_to_bytes(token);
+    match raw.iter().position(|byte| *byte == b'=') {
+        Some(at) => FlagRead::Joined(os_string_from_bytes(&raw[at + 1..])),
         None => FlagRead::Standing,
     }
 }
@@ -406,6 +477,7 @@ struct Assigned {
     cmd: Cmd,
     slots: Vec<Slot>,
     fixtures: Option<OsString>,
+    json: bool,
 }
 
 /// The outcome of the argument scan.
@@ -517,6 +589,7 @@ fn scan(tokens: &[OsString]) -> Scan {
     let mut pending = false;
     let mut fixtures_slot: Option<usize> = None;
     let mut fixtures_value: Option<OsString> = None;
+    let mut json_flag = false;
     let mut blocked = false;
     let mut separated = false;
     // Whether nothing but the subcommand word and the consumed
@@ -528,7 +601,7 @@ fn scan(tokens: &[OsString]) -> Scan {
     for token in tokens {
         if separated {
             raw.push(token.clone());
-            if token.as_bytes() == b"--" {
+            if os_str_to_bytes(token) == b"--" {
                 segments
                     .last_mut()
                     .expect("a segment always stands")
@@ -594,7 +667,7 @@ fn scan(tokens: &[OsString]) -> Scan {
         if current.is_none() {
             if let Some(index) = specs
                 .iter()
-                .position(|spec| spec.name.as_bytes() == token.as_bytes())
+                .position(|spec| spec.name.as_bytes() == os_str_to_bytes(token).as_slice())
             {
                 current = Some(index);
                 out.push(token.clone());
@@ -609,6 +682,10 @@ fn scan(tokens: &[OsString]) -> Scan {
             continue;
         }
         let spec = &specs[current.expect("a subcommand is selected")];
+        if os_str_to_bytes(token) == b"--json" {
+            json_flag = true;
+            continue;
+        }
         match flag_read(&points, token, spec) {
             FlagRead::Joined(value) => {
                 fixtures_value = Some(value);
@@ -659,6 +736,7 @@ fn scan(tokens: &[OsString]) -> Scan {
             cmd,
             slots,
             fixtures: fixtures_value,
+            json: json_flag,
         }),
         None => {
             if segments.iter().any(|segment| !segment.is_empty()) {
@@ -837,8 +915,10 @@ fn read_slot(slot: &Slot) -> Result<(PyStr, PyStr), ExitCode> {
     // spelled with a trailing slash or a trailing dot
     // component opens as the file itself, where a raw open
     // fails with not a directory.
-    let folded_bytes = py_path_folded(raw.as_bytes());
-    let content = match std::fs::read(OsStr::from_bytes(&folded_bytes)) {
+    let raw_bytes = os_str_to_bytes(raw);
+    let folded_bytes = py_path_folded(&raw_bytes);
+    let folded_os = os_string_from_bytes(&folded_bytes);
+    let content = match std::fs::read(&folded_os) {
         Ok(content) => content,
         Err(error) => {
             let folded = PyStr::from_surrogateescape(&folded_bytes);
@@ -848,7 +928,7 @@ fn read_slot(slot: &Slot) -> Result<(PyStr, PyStr), ExitCode> {
             ));
         }
     };
-    let source = PyStr::from_surrogateescape(raw.as_bytes());
+    let source = PyStr::from_surrogateescape(&raw_bytes);
     match String::from_utf8(content) {
         Ok(text) => Ok((PyStr::from_str(&text), source)),
         Err(_) => Err(answer_error_line(
@@ -868,7 +948,15 @@ fn run_assigned(assigned: &Assigned) -> ExitCode {
             Err(code) => return code,
         };
         return match parse_run_record(&text, &source) {
-            Ok(record) => print_document(&format_stamp(&build_stamp(&record))),
+            Ok(record) => {
+                let stamp = build_stamp(&record);
+                let out = if assigned.json {
+                    format_stamp_json(&stamp)
+                } else {
+                    format_stamp(&stamp)
+                };
+                print_document(&out)
+            }
             Err(error) => answer_library_error(error),
         };
     }
@@ -890,7 +978,7 @@ fn run_assigned(assigned: &Assigned) -> ExitCode {
     };
     let player = match &assigned.fixtures {
         None => None,
-        Some(directory) => match FixturePlayer::load(directory.as_bytes()) {
+        Some(directory) => match FixturePlayer::load(&os_str_to_bytes(directory)) {
             Ok(player) => Some(player),
             Err(error) => return answer_library_error(error),
         },
@@ -908,7 +996,7 @@ fn run_assigned(assigned: &Assigned) -> ExitCode {
                 return answer_error_line(&format!("{LIST_START_LINE}\n"), 1);
             }
             Slot::One(raw) => {
-                let name = PyStr::from_surrogateescape(raw.as_bytes());
+                let name = PyStr::from_surrogateescape(&os_str_to_bytes(raw));
                 if !stamp.files.iter().any(|entry| entry.path == name) {
                     return answer_library_error(start_refusal(&name));
                 }
@@ -923,21 +1011,155 @@ fn run_assigned(assigned: &Assigned) -> ExitCode {
         .map(|held| held as &dyn badbatch::judgment::JudgmentSource);
     match assigned.cmd {
         Cmd::Recall => match recall_walk_multi(&stamp, &state, &starts, source_ref) {
-            Ok(entries) => print_document(&format_recall_multi(&starts, &entries)),
+            Ok(entries) => {
+                let out = if assigned.json {
+                    format_recall_json(&starts, &entries)
+                } else {
+                    format_recall_multi(&starts, &entries)
+                };
+                print_document(&out)
+            }
             Err(error) => answer_library_error(error),
         },
         Cmd::Plan => match build_plan_multi(&stamp, &state, &starts, source_ref) {
-            Ok(entries) => print_document(&format_plan_multi(&starts, &entries)),
+            Ok(entries) => {
+                let out = if assigned.json {
+                    format_plan_json(&starts, &entries)
+                } else {
+                    format_plan_multi(&starts, &entries)
+                };
+                print_document(&out)
+            }
             Err(error) => answer_library_error(error),
         },
         Cmd::Stamp => unreachable!("the stamp command is answered above"),
     }
 }
 
+fn run_validate(args: ValidateArgs) -> ExitCode {
+    let report = match args.kind {
+        CliValidateKind::Fixtures => validate_fixtures_dir(&os_str_to_bytes(&args.path)),
+        kind @ (CliValidateKind::Record | CliValidateKind::Stamp | CliValidateKind::State) => {
+            let slot = Slot::One(args.path);
+            let (text, source) = match read_slot(&slot) {
+                Ok(pair) => pair,
+                Err(code) => return code,
+            };
+            match kind {
+                CliValidateKind::Record => validate_record_text(&text, &source),
+                CliValidateKind::Stamp => validate_stamp_text(&text, &source),
+                CliValidateKind::State => validate_state_text(&text, &source),
+                CliValidateKind::Fixtures => unreachable!(),
+            }
+        }
+    };
+    if args.json {
+        let code = if report.valid {
+            ExitCode::SUCCESS
+        } else {
+            ExitCode::from(2)
+        };
+        let printed = print_document(&report.format_json());
+        if printed == ExitCode::SUCCESS {
+            return code;
+        }
+        return printed;
+    }
+    if report.valid {
+        print_document(&report.format_text())
+    } else {
+        let msg = report.error.as_deref().unwrap_or("validation failed");
+        answer_error_line(&format!("error: {msg}\n"), 2)
+    }
+}
+
+fn run_graph(args: GraphArgs) -> ExitCode {
+    let (stamp_text, stamp_source) = match read_slot(&Slot::One(args.stamp)) {
+        Ok(pair) => pair,
+        Err(code) => return code,
+    };
+    let stamp = match parse_stamp(&stamp_text, &stamp_source) {
+        Ok(stamp) => stamp,
+        Err(error) => return answer_library_error(error),
+    };
+    let (state_text, state_source) = match read_slot(&Slot::One(args.state)) {
+        Ok(pair) => pair,
+        Err(code) => return code,
+    };
+    let state = match parse_current_state(&state_text, &state_source) {
+        Ok(state) => state,
+        Err(error) => return answer_library_error(error),
+    };
+    let player = match &args.fixtures {
+        None => None,
+        Some(directory) => match FixturePlayer::load(&os_str_to_bytes(directory)) {
+            Ok(player) => Some(player),
+            Err(error) => return answer_library_error(error),
+        },
+    };
+    let mut starts: Vec<PyStr> = Vec::new();
+    for raw in &args.file {
+        let name = PyStr::from_surrogateescape(&os_str_to_bytes(raw));
+        if !stamp.files.iter().any(|entry| entry.path == name) {
+            return answer_library_error(start_refusal(&name));
+        }
+        if !starts.contains(&name) {
+            starts.push(name);
+        }
+    }
+    let source_ref = player
+        .as_ref()
+        .map(|held| held as &dyn badbatch::judgment::JudgmentSource);
+    let graph = match build_recall_graph(&stamp, &state, &starts, source_ref) {
+        Ok(graph) => graph,
+        Err(error) => return answer_library_error(error),
+    };
+    let format = match args.format {
+        CliGraphFormat::Mermaid => GraphFormat::Mermaid,
+        CliGraphFormat::Dot => GraphFormat::Dot,
+        CliGraphFormat::Json => GraphFormat::Json,
+    };
+    print_document(&format_graph(&graph, format))
+}
+
+fn run_completions(args: CompletionsArgs) -> ExitCode {
+    match generate_completions(&args.shell) {
+        Ok(script) => print_document(&script),
+        Err(msg) => answer_error_line(&format!("error: {msg}\n"), 2),
+    }
+}
+
+fn is_launch_subcommand(token: &OsStr) -> bool {
+    matches!(
+        os_str_to_bytes(token).as_slice(),
+        b"validate" | b"graph" | b"completions"
+    )
+}
+
 fn run() -> ExitCode {
     let mut args = std::env::args_os();
     let program = args.next().unwrap_or_else(|| OsString::from("badbatch"));
     let rest: Vec<OsString> = args.collect();
+    if rest.len() == 1 {
+        let bytes = os_str_to_bytes(&rest[0]);
+        if bytes == b"--version" || bytes == b"-V" {
+            return print_document(&format!("badbatch {}\n", env!("CARGO_PKG_VERSION")));
+        }
+    }
+    if rest
+        .first()
+        .is_some_and(|first| is_launch_subcommand(first))
+    {
+        return match Cli::try_parse_from(std::iter::once(program).chain(rest)) {
+            Ok(cli) => match cli.command {
+                Some(Commands::Validate(args)) => run_validate(args),
+                Some(Commands::Graph(args)) => run_graph(args),
+                Some(Commands::Completions(args)) => run_completions(args),
+                _ => ExitCode::from(2),
+            },
+            Err(error) => answer_clap_error(error),
+        };
+    }
     match scan(&rest) {
         Scan::FireHelp(cmd) => {
             let mut argv = vec![program];
@@ -1087,7 +1309,7 @@ mod tests {
     #[test]
     fn every_help_short_is_the_letter_h() {
         let shorts = derived_help_shorts();
-        assert_eq!(shorts.len(), 4);
+        assert_eq!(shorts.len(), 7);
         assert!(shorts.iter().all(|short| *short == Some('h')));
     }
 

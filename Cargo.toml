@@ -1,9 +1,47 @@
 [package]
 name = "badbatch"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
+rust-version = "1.91"
+default-run = "badbatch"
 description = "Walks a batch of stamped artifacts and lists everything downstream of the bad one, so a poisoned prompt or a broken model version can be recalled like a product recall."
 license = "MIT"
+readme = "README.md"
+repository = "https://github.com/david-engelmann/badbatch"
+homepage = "https://david-engelmann.github.io/badbatch/"
+documentation = "https://docs.rs/badbatch"
+keywords = ["provenance", "recall", "audit", "cli", "agent-safety"]
+categories = ["command-line-utilities", "development-tools"]
+exclude = [
+  ".claude-plugin/**",
+  ".codex-plugin/**",
+  ".codexignore",
+  ".cursor-plugin/**",
+  ".github/**",
+  "CODE_OF_CONDUCT.md",
+  "book/**",
+  "deny.toml",
+  "docs/assets/*-dark.svg",
+  "docs/assets/*-light.svg",
+  "docs/assets/social-card.*",
+  "docs/media/**",
+  "gemini-extension.*",
+  "glama.json",
+  "install.ps1",
+  "install.sh",
+  "packaging/**",
+  "playground/**",
+  "skills/**",
+  "tools/**",
+]
+
+[package.metadata.binstall]
+pkg-url = "{ repo }/releases/download/v{ version }/{ name }-v{ version }-{ target }.{ archive-format }"
+bin-dir = "{ bin }{ binary-ext }"
+pkg-fmt = "tgz"
+
+[package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
+pkg-fmt = "zip"
 
 [dependencies]
 anyhow = "1"

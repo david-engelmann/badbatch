@@ -8,13 +8,13 @@ mod common;
 
 use std::cell::RefCell;
 use std::collections::HashMap;
-use std::os::unix::ffi::OsStrExt;
 use std::path::{Path, PathBuf};
 
 use badbatch::errors::Error;
 use badbatch::judgment::{
     FixturePlayer, JudgmentSource, check_answer, classification_request, trusted, validate_fixture,
 };
+use badbatch::paths::os_str_to_bytes;
 use badbatch::pyjson::Value;
 use badbatch::pytext::PyStr;
 use badbatch::records::parse_run_record;
@@ -313,7 +313,8 @@ fn a_fixture_outside_the_shape_is_refused_at_load() {
     for (index, pair) in mutated_pairs().iter().enumerate() {
         let dir = common::test_dir("judgment-mutation");
         write_fixture(&dir, "bad.json", pair);
-        let err = FixturePlayer::load(dir.as_os_str().as_bytes()).expect_err("mutation refused");
+        let err =
+            FixturePlayer::load(&os_str_to_bytes(dir.as_os_str())).expect_err("mutation refused");
         assert!(matches!(err, Error::Judgment(_)), "case {index}: {err:?}");
     }
 }
@@ -322,7 +323,7 @@ fn a_fixture_outside_the_shape_is_refused_at_load() {
 fn a_fixture_that_is_not_json_is_refused_at_load() {
     let dir = common::test_dir("judgment-notjson");
     common::write(&dir, "bad.json", "this is not json\n");
-    let err = FixturePlayer::load(dir.as_os_str().as_bytes()).expect_err("not json refused");
+    let err = FixturePlayer::load(&os_str_to_bytes(dir.as_os_str())).expect_err("not json refused");
     assert!(matches!(err, Error::Judgment(_)), "{err:?}");
 }
 
@@ -331,7 +332,8 @@ fn two_fixtures_for_one_request_are_refused_at_load() {
     let dir = common::test_dir("judgment-duplicate");
     write_fixture(&dir, "one.json", &good_pair());
     write_fixture(&dir, "two.json", &good_pair());
-    let err = FixturePlayer::load(dir.as_os_str().as_bytes()).expect_err("duplicate refused");
+    let err =
+        FixturePlayer::load(&os_str_to_bytes(dir.as_os_str())).expect_err("duplicate refused");
     assert!(matches!(err, Error::Judgment(_)), "{err:?}");
 }
 
@@ -339,7 +341,8 @@ fn two_fixtures_for_one_request_are_refused_at_load() {
 fn a_missing_fixtures_directory_is_refused_at_load() {
     let dir = common::test_dir("judgment-missing");
     let ghost = dir.join("ghost");
-    let err = FixturePlayer::load(ghost.as_os_str().as_bytes()).expect_err("missing dir refused");
+    let err =
+        FixturePlayer::load(&os_str_to_bytes(ghost.as_os_str())).expect_err("missing dir refused");
     assert!(matches!(err, Error::Judgment(_)), "{err:?}");
 }
 
@@ -565,7 +568,7 @@ fn a_classed_artifact_is_never_asked_about() {
         std::fs::read_to_string(root().join("fixtures/classification-report-html-reversible.json"))
             .expect("read committed");
     common::write(&dir, "html.json", &committed_text);
-    let player = FixturePlayer::load(dir.as_os_str().as_bytes()).expect("player");
+    let player = FixturePlayer::load(&os_str_to_bytes(dir.as_os_str())).expect("player");
     let spy = SpyPlayer {
         inner: player,
         requests: RefCell::new(Vec::new()),

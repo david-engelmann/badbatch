@@ -388,7 +388,7 @@ fn the_manifest_places_its_dependencies_as_the_contract_states() {
         .map(|(_, body)| body.clone())
         .unwrap_or_default();
     assert!(
-        package.contains("version = \"0.1.0\""),
+        package.contains("version = \"0.2.0\""),
         "the section reader dropped part of the manifest: {package}"
     );
     let (shipped, dev, build) = dependency_sets(&text);

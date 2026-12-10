@@ -9,7 +9,6 @@ mod common;
 
 use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
-use std::os::unix::ffi::OsStrExt;
 use std::path::{Path, PathBuf};
 
 use badbatch::errors::Error;
@@ -17,6 +16,7 @@ use badbatch::judgment::{
     FixturePlayer, JudgmentSource, check_ranking_answer, ranking_request, trusted_score,
     validate_fixture,
 };
+use badbatch::paths::os_str_to_bytes;
 use badbatch::plan::{build_plan, candidates_for, format_plan};
 use badbatch::pyjson::Value;
 use badbatch::pytext::PyStr;
@@ -668,7 +668,8 @@ fn a_ranking_fixture_outside_the_shape_is_refused_at_load() {
     for (index, pair) in ranking_mutations().iter().enumerate() {
         let dir = common::test_dir("plan-mutation");
         write_fixture(&dir, "bad.json", pair);
-        let err = FixturePlayer::load(dir.as_os_str().as_bytes()).expect_err("mutation refused");
+        let err =
+            FixturePlayer::load(&os_str_to_bytes(dir.as_os_str())).expect_err("mutation refused");
         assert!(matches!(err, Error::Judgment(_)), "case {index}: {err:?}");
     }
 }
@@ -678,7 +679,8 @@ fn two_ranking_fixtures_for_one_request_are_refused_at_load() {
     let dir = common::test_dir("plan-duplicate");
     write_fixture(&dir, "one.json", &good_ranking_pair());
     write_fixture(&dir, "two.json", &good_ranking_pair());
-    let err = FixturePlayer::load(dir.as_os_str().as_bytes()).expect_err("duplicate refused");
+    let err =
+        FixturePlayer::load(&os_str_to_bytes(dir.as_os_str())).expect_err("duplicate refused");
     assert!(matches!(err, Error::Judgment(_)), "{err:?}");
 }
 
@@ -699,7 +701,7 @@ fn one_directory_answers_each_point_only_from_its_own_pairs() {
             }
         }
     }
-    let player = FixturePlayer::load(dir.as_os_str().as_bytes()).expect("player");
+    let player = FixturePlayer::load(&os_str_to_bytes(dir.as_os_str())).expect("player");
     let classification_text =
         std::fs::read_to_string(root().join("fixtures/classification-report-html-reversible.json"))
             .expect("read");
@@ -797,7 +799,7 @@ artifact out/tool.html derived-from src/base.py class reversible\ncontent\ntool\
             .expect("stem");
         write_fixture(&dir, &format!("ranking-{stem}-{candidate}.json"), &pair);
     }
-    let player = FixturePlayer::load(dir.as_os_str().as_bytes()).expect("player");
+    let player = FixturePlayer::load(&os_str_to_bytes(dir.as_os_str())).expect("player");
     let planned = build_plan(&stamp, &state, &py("src/base.py"), Some(&player)).expect("plan");
     assert_eq!(
         format_plan(&py("src/base.py"), &planned),
@@ -1060,8 +1062,8 @@ fn a_non_string_judgment_point_refuses_at_load() {
             "a".repeat(64)
         );
         common::write(&dir, "bad.json", &text);
-        let err =
-            FixturePlayer::load(dir.as_os_str().as_bytes()).expect_err("non-string point refused");
+        let err = FixturePlayer::load(&os_str_to_bytes(dir.as_os_str()))
+            .expect_err("non-string point refused");
         assert!(matches!(err, Error::Judgment(_)), "{err:?}");
         assert_eq!(
             err.message(),
