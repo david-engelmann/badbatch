@@ -1,0 +1,141 @@
+name: Badbatch recall check
+description: Run badbatch recall or plan over a stamp, current state, and start file list, emitting optional Mermaid graph or JSON report in CI.
+inputs:
+  command:
+    description: Subcommand to execute (recall, plan, graph, or validate).
+    required: false
+    default: "plan"
+  stamp:
+    description: Path to the stamp document (or input document for validate).
+    required: true
+  state:
+    description: Path to the recorded current-state document (not required for validate).
+    required: false
+    default: ""
+  starts:
+    description: Space-separated list of stamped start file paths.
+    required: false
+    default: ""
+  fixtures:
+    description: Optional directory of recorded judgment fixtures.
+    required: false
+    default: ""
+  validate-kind:
+    description: Document kind when command is validate (record, stamp, state, or fixtures).
+    required: false
+    default: "stamp"
+  json:
+    description: Emit JSON output when true.
+    required: false
+    default: "false"
+  graph-format:
+    description: Graph format when command is graph (mermaid, dot, or json).
+    required: false
+    default: "mermaid"
+  version:
+    description: The badbatch version to install. Pinned by default so CI gates stay deterministic.
+    required: true
+    default: "0.2.0"
+outputs:
+  report:
+    description: Standard output emitted by the badbatch invocation.
+    value: ${{ steps.run.outputs.report }}
+runs:
+  using: composite
+  steps:
+    - name: Install badbatch
+      shell: bash
+      run: |
+        set -euo pipefail
+        ver="${{ inputs.version }}"
+        tag="v${ver#v}"
+        bin_dir="${CARGO_HOME:-${HOME}/.cargo}/bin"
+        mkdir -p "${bin_dir}"
+
+        install_prebuilt() {
+          local os_name arch_name target ext archive base_url tmpdir expected actual
+          os_name="$(uname -s)"
+          arch_name="$(uname -m)"
+          case "${os_name}:${arch_name}" in
+            Linux:x86_64) target="x86_64-unknown-linux-gnu"; ext="tar.gz" ;;
+            Linux:aarch64|Linux:arm64) target="aarch64-unknown-linux-gnu"; ext="tar.gz" ;;
+            Darwin:arm64|Darwin:aarch64) target="aarch64-apple-darwin"; ext="tar.gz" ;;
+            Darwin:x86_64) target="x86_64-apple-darwin"; ext="tar.gz" ;;
+            MINGW*:x86_64|MSYS*:x86_64|CYGWIN*:x86_64) target="x86_64-pc-windows-msvc"; ext="zip" ;;
+            *) return 1 ;;
+          esac
+          archive="badbatch-${tag}-${target}.${ext}"
+          base_url="https://github.com/david-engelmann/badbatch/releases/download/${tag}"
+          tmpdir="$(mktemp -d)"
+          trap 'rm -rf "${tmpdir}"' RETURN
+          curl -fsSL -o "${tmpdir}/${archive}" "${base_url}/${archive}" || return 1
+          curl -fsSL -o "${tmpdir}/SHA256SUMS.txt" "${base_url}/SHA256SUMS.txt" || return 1
+          expected="$(awk -v file="${archive}" '{ sub(/\r$/, ""); if ($2 == file || $2 == ("*" file)) { print $1; exit } }' "${tmpdir}/SHA256SUMS.txt")"
+          [ "${#expected}" -eq 64 ] || return 1
+          if command -v sha256sum >/dev/null 2>&1; then
+            actual="$(sha256sum "${tmpdir}/${archive}" | awk '{print $1}')"
+          else
+            actual="$(shasum -a 256 "${tmpdir}/${archive}" | awk '{print $1}')"
+          fi
+          [ "${actual}" = "${expected}" ] || return 1
+          if [ "${ext}" = "zip" ]; then
+            unzip -q "${tmpdir}/${archive}" -d "${tmpdir}/extract"
+            cp "${tmpdir}/extract/badbatch.exe" "${bin_dir}/badbatch.exe"
+            chmod +x "${bin_dir}/badbatch.exe"
+          else
+            tar -xzf "${tmpdir}/${archive}" -C "${tmpdir}"
+            cp "${tmpdir}/badbatch" "${bin_dir}/badbatch"
+            chmod 0755 "${bin_dir}/badbatch"
+          fi
+        }
+
+        if ! install_prebuilt; then
+          cargo install badbatch --locked --version "${{ inputs.version }}"
+        fi
+    - name: Run badbatch check
+      id: run
+      shell: bash
+      run: |
+        set -euo pipefail
+        bin="${CARGO_HOME:-${HOME}/.cargo}/bin/badbatch"
+        cmd="${{ inputs.command }}"
+        args=()
+        case "${cmd}" in
+          validate)
+            args=(validate "${{ inputs.validate-kind }}" "${{ inputs.stamp }}")
+            if [ "${{ inputs.json }}" = "true" ]; then
+              args+=(--json)
+            fi
+            ;;
+          graph)
+            args=(graph "${{ inputs.stamp }}" "${{ inputs.state }}")
+            if [ -n "${{ inputs.fixtures }}" ]; then
+              args+=(--fixtures "${{ inputs.fixtures }}")
+            fi
+            args+=(--format "${{ inputs.graph-format }}")
+            read -r -a start_arr <<< "${{ inputs.starts }}"
+            args+=("${start_arr[@]}")
+            ;;
+          recall|plan)
+            args=("${cmd}" "${{ inputs.stamp }}" "${{ inputs.state }}")
+            if [ -n "${{ inputs.fixtures }}" ]; then
+              args+=(--fixtures "${{ inputs.fixtures }}")
+            fi
+            if [ "${{ inputs.json }}" = "true" ]; then
+              args+=(--json)
+            fi
+            read -r -a start_arr <<< "${{ inputs.starts }}"
+            args+=("${start_arr[@]}")
+            ;;
+          *)
+            echo "error: unsupported command ${cmd}" >&2
+            exit 2
+            ;;
+        esac
+        out="$("${bin}" "${args[@]}")"
+        printf '%s\n' "${out}"
+        {
+          echo "report<<BADBATCH_EOF"
+          printf '%s\n' "${out}"
+          echo "BADBATCH_EOF"
+        } >> "${GITHUB_OUTPUT}"
