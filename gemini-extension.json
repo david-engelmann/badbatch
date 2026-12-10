@@ -1,0 +1,12 @@
+{
+  "name": "badbatch",
+  "description": "Walks a batch of stamped artifacts and lists everything downstream of the bad one, so a poisoned prompt or a broken model version can be recalled like a product recall.",
+  "version": "0.2.0",
+  "mcpServers": {
+    "badbatch": {
+      "command": "badbatch",
+      "args": ["mcp"]
+    }
+  },
+  "contextFileName": "gemini-extension.md"
+}

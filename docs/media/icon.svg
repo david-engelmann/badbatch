@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="badbatch emblem">
+  <defs>
+    <linearGradient id="bb-icon-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b101b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="bb-icon-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#14b8a6"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#bb-icon-bg)" stroke="#1e293b" stroke-width="4"/>
+  <rect x="34" y="34" width="188" height="188" rx="34" fill="#0d1b2e" stroke="url(#bb-icon-accent)" stroke-width="3.5"/>
+  <path d="M 78 128 L 126 84 L 178 84 M 78 128 L 126 128 L 178 128 M 78 128 L 126 172 L 178 172" fill="none" stroke="#475569" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 78 128 L 126 84 L 178 84" fill="none" stroke="#14b8a6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 78 128 L 126 128 L 178 128" fill="none" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 78 128 L 126 172 L 178 172" fill="none" stroke="#ef4444" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="78" cy="128" r="15" fill="#0d2538" stroke="#38bdf8" stroke-width="5"/>
+  <circle cx="178" cy="84" r="12" fill="#0d2e2b" stroke="#14b8a6" stroke-width="4.5"/>
+  <circle cx="178" cy="128" r="12" fill="#33220a" stroke="#f59e0b" stroke-width="4.5"/>
+  <circle cx="178" cy="172" r="12" fill="#3b1219" stroke="#ef4444" stroke-width="4.5"/>
+</svg>

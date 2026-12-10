@@ -48,4 +48,4 @@ jobs:
       - name: Run core and launch tests on Windows
         run: |
           cargo test --locked --lib
-          cargo test --locked --test test_batch --test test_cli --test test_examples --test test_hardening --test test_judgment --test test_launch_cli --test test_plan --test test_records --test test_setup --test test_stamps --test test_walk
+          cargo test --locked --test test_batch --test test_cli --test test_examples --test test_hardening --test test_judgment --test test_launch_cli --test test_mcp --test test_plan --test test_records --test test_setup --test test_stamps --test test_walk

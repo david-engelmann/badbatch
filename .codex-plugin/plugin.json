@@ -1,0 +1,39 @@
+{
+  "name": "badbatch",
+  "version": "0.2.0",
+  "description": "Walks a batch of stamped artifacts and lists everything downstream of the bad one, so a poisoned prompt or a broken model version can be recalled like a product recall.",
+  "author": {
+    "name": "david-engelmann",
+    "url": "https://github.com/david-engelmann"
+  },
+  "homepage": "https://david-engelmann.github.io/badbatch/",
+  "repository": "https://github.com/david-engelmann/badbatch",
+  "license": "MIT",
+  "keywords": ["agents", "provenance", "recall", "audit", "mcp"],
+  "skills": "./skills/",
+  "mcpServers": {
+    "badbatch": {
+      "command": "badbatch",
+      "args": ["mcp"]
+    }
+  },
+  "interface": {
+    "displayName": "badbatch",
+    "shortDescription": "Artifact provenance stamper, recall walker, and compensation planner",
+    "longDescription": "Walks a batch of stamped artifacts and lists everything downstream of the bad one, so a poisoned prompt or a broken model version can be recalled like a product recall.",
+    "developerName": "david-engelmann",
+    "category": "Developer Tools",
+    "capabilities": ["Read"],
+    "websiteURL": "https://david-engelmann.github.io/badbatch/",
+    "privacyPolicyURL": "https://david-engelmann.github.io/badbatch/security.html",
+    "termsOfServiceURL": "https://david-engelmann.github.io/badbatch/security.html",
+    "defaultPrompt": [
+      "Stamp this recorded agent run and verify every artifact digest",
+      "Walk downstream artifacts from a poisoned source file and classify reversibility",
+      "Build a ranked compensation review plan without modifying any file"
+    ],
+    "composerIcon": "./docs/media/icon.png",
+    "logo": "./docs/media/icon.png",
+    "screenshots": ["./docs/assets/social-card.png"]
+  }
+}
