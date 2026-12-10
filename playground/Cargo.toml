@@ -1,0 +1,20 @@
+[package]
+name = "badbatch-playground"
+version = "0.2.0"
+edition = "2024"
+publish = false
+description = "WebAssembly Recall Graph Studio bindings for badbatch."
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+badbatch = { path = ".." }
+wasm-bindgen = "0.2"
+
+[package.metadata.wasm-pack.profile.release]
+wasm-opt = false
+
+[workspace]
+members = ["."]
