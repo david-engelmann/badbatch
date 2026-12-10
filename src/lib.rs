@@ -10,6 +10,7 @@ pub mod errors;
 pub mod format_json;
 pub mod graph;
 pub mod judgment;
+pub mod mcp;
 pub mod paths;
 pub mod plan;
 pub mod pyjson;
@@ -30,6 +31,7 @@ pub use judgment::{
     check_answer, check_ranking_answer, classification_request, ranking_request, trusted,
     trusted_score, validate_fixture,
 };
+pub use mcp::{MAX_MCP_LINE_BYTES, format_mcp_config, handle_mcp_line, serve_stdio};
 pub use plan::{build_plan, build_plan_multi, candidates_for, format_plan, format_plan_multi};
 pub use records::{ACTIONS, CLASSES, UNCLASSED, content_digest, parse_run_record};
 pub use stamps::{build_stamp, format_stamp, parse_stamp};

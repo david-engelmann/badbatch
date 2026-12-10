@@ -1,0 +1,21 @@
+{
+  "name": "badbatch",
+  "version": "0.2.0",
+  "description": "Walks a batch of stamped artifacts and lists everything downstream of the bad one, so a poisoned prompt or a broken model version can be recalled like a product recall.",
+  "author": {
+    "name": "david-engelmann",
+    "url": "https://github.com/david-engelmann"
+  },
+  "homepage": "https://david-engelmann.github.io/badbatch/",
+  "repository": "https://github.com/david-engelmann/badbatch",
+  "documentationUrl": "https://david-engelmann.github.io/badbatch/",
+  "license": "MIT",
+  "keywords": ["agents", "provenance", "recall", "audit", "mcp"],
+  "icon": "./docs/media/icon.png",
+  "mcpServers": {
+    "badbatch": {
+      "command": "badbatch",
+      "args": ["mcp"]
+    }
+  }
+}
