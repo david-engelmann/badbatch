@@ -1,7 +1,9 @@
 //! Dry-run validation helpers for run records, stamps, current states, and fixtures.
 
 use crate::format_json::{json_object, json_pystr, json_str, to_json_string};
+#[cfg(not(target_arch = "wasm32"))]
 use crate::judgment::{JUDGMENT_POINT, RANKING_POINT, load_fixture_file};
+#[cfg(not(target_arch = "wasm32"))]
 use crate::paths::{os_str_to_bytes, os_string_from_bytes, py_path_folded};
 use crate::pyjson::Value;
 use crate::pytext::PyStr;

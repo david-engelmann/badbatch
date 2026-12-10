@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>badbatch Recall Graph Studio (WASM)</title>
+  <style>
+    :root {
+      color-scheme: dark light;
+      --bg: #0b101b;
+      --bg-grad: radial-gradient(circle at 18% 0%, rgba(56, 189, 248, 0.08), transparent 45%), radial-gradient(circle at 88% 12%, rgba(20, 184, 166, 0.07), transparent 40%);
+      --surface: #121926;
+      --surface-2: #182234;
+      --border: #263248;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --sky: #38bdf8;
+      --sky-bg: rgba(56, 189, 248, 0.14);
+      --teal: #2dd4bf;
+      --teal-bg: rgba(20, 184, 166, 0.16);
+      --amber: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.16);
+      --red: #f87171;
+      --red-bg: rgba(239, 68, 68, 0.16);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f8fafc;
+      --bg-grad: none;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --sky: #0284c7;
+      --sky-bg: rgba(2, 132, 199, 0.12);
+      --teal: #0f766e;
+      --teal-bg: rgba(15, 118, 110, 0.12);
+      --amber: #b45309;
+      --amber-bg: rgba(180, 83, 9, 0.12);
+      --red: #b91c1c;
+      --red-bg: rgba(185, 28, 28, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      background-image: var(--bg-grad);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #0d2538, #0d2e2b);
+      border: 1.5px solid var(--sky);
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--sky);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+
+    .pill.live {
+      color: var(--teal);
+      border-color: var(--teal);
+      background: var(--teal-bg);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .btn {
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover { border-color: var(--sky); }
+    .btn.primary {
+      background: var(--sky-bg);
+      border-color: var(--sky);
+      color: var(--sky);
+    }
+
+    main {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 18px 24px 36px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .preset-btn {
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .preset-btn.active {
+      background: var(--sky-bg);
+      border-color: var(--sky);
+      color: var(--text);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .card-head {
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .controls-strip {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .starts-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .start-chip {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .start-chip.selected {
+      background: var(--sky-bg);
+      border-color: var(--sky);
+      color: var(--sky);
+      font-weight: 700;
+    }
+
+    .slider-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+    }
+
+    .slider-group input[type="range"] {
+      width: 150px;
+      accent-color: var(--sky);
+    }
+
+    .dag-wrap {
+      padding: 14px 16px;
+      overflow-x: auto;
+    }
+
+    #dag-svg {
+      width: 100%;
+      min-height: 290px;
+      display: block;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 980px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    textarea.editor {
+      width: 100%;
+      min-height: 360px;
+      padding: 14px 16px;
+      border: 0;
+      resize: vertical;
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      line-height: 1.5;
+      outline: none;
+    }
+
+    .pane-body {
+      padding: 14px 16px;
+      min-height: 360px;
+      max-height: 520px;
+      overflow: auto;
+    }
+
+    pre.code-out {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 0.79rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .artifact-card {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 13px;
+      margin-bottom: 10px;
+      background: var(--surface-2);
+    }
+
+    .artifact-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .artifact-path {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+
+    .badge {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+    }
+
+    .badge.rev { color: var(--teal); background: var(--teal-bg); }
+    .badge.comp { color: var(--amber); background: var(--amber-bg); }
+    .badge.irrev { color: var(--red); background: var(--red-bg); }
+    .badge.status { color: var(--sky); background: var(--sky-bg); }
+
+    .chain-line {
+      font-family: var(--mono);
+      font-size: 0.77rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .comp-list {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+    }
+
+    .error-banner {
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--red);
+      background: var(--red-bg);
+      color: var(--red);
+      font-family: var(--mono);
+      font-size: 0.82rem;
+    }
+
+    .summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 0 2px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-mark">BB</div>
+      <div>
+        <div class="brand-title">badbatch Recall Graph Studio</div>
+        <div class="brand-sub">Stamp provenance, shortest-chain recall walks, and compensation plans running directly in client WASM</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <span id="wasm-pill" class="pill"><span class="dot"></span>Loading WASM...</span>
+      <button id="theme-toggle" class="btn" type="button">Light / Dark</button>
+      <a class="btn" href="../">Handbook</a>
+      <a class="btn" href="https://github.com/david-engelmann/badbatch">GitHub</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="preset-bar" id="preset-bar"></div>
+    <div class="summary-strip" id="preset-summary"></div>
+
+    <section class="card">
+      <div class="card-head">
+        <div class="card-title">Interactive Blast-Radius Derivation Graph (click any file node to toggle start)</div>
+        <div class="legend">
+          <span class="legend-item"><span class="swatch" style="background:#38bdf8"></span>Start file</span>
+          <span class="legend-item"><span class="swatch" style="background:#14b8a6"></span>Reversible</span>
+          <span class="legend-item"><span class="swatch" style="background:#f59e0b"></span>Compensation</span>
+          <span class="legend-item"><span class="swatch" style="background:#ef4444"></span>Irreversible</span>
+        </div>
+      </div>
+      <div class="controls-strip">
+        <div class="starts-group" id="starts-group"></div>
+        <div class="slider-group">
+          <label for="threshold-slider">Trust bar: <strong id="threshold-val">0.60</strong> (contract 0.60)</label>
+          <input id="threshold-slider" type="range" min="0" max="1" step="0.02" value="0.60">
+          <button id="drift-btn" class="btn" type="button">Toggle Drift</button>
+          <button id="reset-btn" class="btn" type="button">Reset Preset</button>
+        </div>
+      </div>
+      <div class="dag-wrap">
+        <svg id="dag-svg" viewBox="0 0 1120 300" role="img" aria-label="Recall blast-radius graph"></svg>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Recorded Inputs</div>
+          <div class="tabs" id="input-tabs">
+            <button class="tab-btn active" data-tab="record" type="button">Run Record</button>
+            <button class="tab-btn" data-tab="state" type="button">Current State</button>
+            <button class="tab-btn" data-tab="fixtures" type="button">Fixtures JSON</button>
+          </div>
+        </div>
+        <textarea id="editor-record" class="editor" spellcheck="false"></textarea>
+        <textarea id="editor-state" class="editor" spellcheck="false" hidden></textarea>
+        <textarea id="editor-fixtures" class="editor" spellcheck="false" hidden></textarea>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Evaluation Output</div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="tabs" id="output-tabs">
+              <button class="tab-btn active" data-tab="cards" type="button">Recall &amp; Plan</button>
+              <button class="tab-btn" data-tab="cli" type="button">CLI Text</button>
+              <button class="tab-btn" data-tab="mermaid" type="button">Mermaid</button>
+              <button class="tab-btn" data-tab="stamp" type="button">Stamp</button>
+            </div>
+            <button id="copy-btn" class="btn primary" type="button">Copy</button>
+          </div>
+        </div>
+        <div class="pane-body" id="pane-cards"></div>
+        <div class="pane-body" id="pane-cli" hidden><pre class="code-out" id="out-cli"></pre></div>
+        <div class="pane-body" id="pane-mermaid" hidden><pre class="code-out" id="out-mermaid"></pre></div>
+        <div class="pane-body" id="pane-stamp" hidden><pre class="code-out" id="out-stamp"></pre></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import init, { version, list_presets, load_preset, evaluate_scenario } from "./badbatch_playground.js";
+
+    let presets = [];
+    let activePresetId = "poisoned-report";
+    let activeStarts = [];
+    let lastResult = null;
+    let activeOutputTab = "cards";
+
+    const edRecord = document.getElementById("editor-record");
+    const edState = document.getElementById("editor-state");
+    const edFixtures = document.getElementById("editor-fixtures");
+    const slider = document.getElementById("threshold-slider");
+    const thresholdVal = document.getElementById("threshold-val");
+    const pill = document.getElementById("wasm-pill");
+
+    function esc(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function classBadge(revClass, proposed) {
+      let cls = "rev";
+      if (revClass === "reversible-with-compensation") cls = "comp";
+      if (revClass === "irreversible") cls = "irrev";
+      const label = proposed ? `${revClass} (proposed)` : revClass;
+      return `<span class="badge ${cls}">${esc(label)}</span>`;
+    }
+
+    function computeDagLayout(graph) {
+      const nodes = graph.nodes || [];
+      const edges = graph.edges || [];
+      const depth = new Map();
+      for (const n of nodes) depth.set(n.id, n.kind === "file" ? 0 : 1);
+      for (let pass = 0; pass < nodes.length; pass++) {
+        for (const e of edges) {
+          const d = (depth.get(e.from_id) ?? 0) + 1;
+          if (d > (depth.get(e.to_id) ?? 1)) depth.set(e.to_id, d);
+        }
+      }
+      const cols = new Map();
+      let maxDepth = 0;
+      for (const n of nodes) {
+        const d = depth.get(n.id) ?? 0;
+        if (d > maxDepth) maxDepth = d;
+        if (!cols.has(d)) cols.set(d, []);
+        cols.get(d).push(n);
+      }
+      const width = Math.max(960, (maxDepth + 1) * 290);
+      const maxRows = Math.max(1, ...Array.from(cols.values()).map(arr => arr.length));
+      const height = Math.max(290, maxRows * 88 + 44);
+      const pos = new Map();
+      const boxW = 222;
+      const boxH = 58;
+      const xPad = 36;
+      const colStep = maxDepth === 0 ? 0 : (width - xPad * 2 - boxW) / maxDepth;
+
+      for (const [d, colNodes] of cols.entries()) {
+        const x = xPad + d * colStep;
+        const totalH = colNodes.length * boxH + (colNodes.length - 1) * 22;
+        const yStart = (height - totalH) / 2;
+        colNodes.forEach((n, i) => {
+          pos.set(n.id, { x, y: yStart + i * (boxH + 22), w: boxW, h: boxH });
+        });
+      }
+      return { width, height, pos };
+    }
+
+    function renderDag(graph) {
+      const svg = document.getElementById("dag-svg");
+      if (!graph || !graph.nodes || graph.nodes.length === 0) {
+        svg.setAttribute("viewBox", "0 0 960 200");
+        svg.innerHTML = `<text x="480" y="100" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="14">No graph nodes available</text>`;
+        return;
+      }
+      const { width, height, pos } = computeDagLayout(graph);
+      svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+      let markup = `<defs>
+        <marker id="arr-muted" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#64748b"/></marker>
+        <marker id="arr-sky" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#38bdf8"/></marker>
+      </defs>`;
+
+      for (const edge of graph.edges) {
+        const a = pos.get(edge.from_id);
+        const b = pos.get(edge.to_id);
+        if (!a || !b) continue;
+        const x1 = a.x + a.w;
+        const y1 = a.y + a.h / 2;
+        const x2 = b.x;
+        const y2 = b.y + b.h / 2;
+        const dx = Math.max(40, (x2 - x1) * 0.5);
+        const stroke = edge.on_chosen_chain ? "#38bdf8" : "#475569";
+        const sw = edge.on_chosen_chain ? 3 : 1.5;
+        const dash = edge.on_chosen_chain ? "" : 'stroke-dasharray="5 4"';
+        const marker = edge.on_chosen_chain ? "url(#arr-sky)" : "url(#arr-muted)";
+        markup += `<path d="M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}" fill="none" stroke="${stroke}" stroke-width="${sw}" ${dash} marker-end="${marker}"/>`;
+      }
+
+      for (const node of graph.nodes) {
+        const box = pos.get(node.id);
+        if (!box) continue;
+        let fill = "#0f172a";
+        let stroke = "#475569";
+        let ink = "#94a3b8";
+        let subInk = "#64748b";
+        if (node.is_start) {
+          fill = "#0d2538";
+          stroke = "#38bdf8";
+          ink = "#f8fafc";
+          subInk = "#7dd3fc";
+        } else if (node.kind === "artifact" && node.reached) {
+          if (node.class === "reversible") {
+            fill = "#0d2e2b"; stroke = "#14b8a6"; ink = "#ccfbf1"; subInk = "#5eead4";
+          } else if (node.class === "reversible-with-compensation") {
+            fill = "#33220a"; stroke = "#f59e0b"; ink = "#fef3c7"; subInk = "#fcd34d";
+          } else if (node.class === "irreversible") {
+            fill = "#3b1219"; stroke = "#ef4444"; ink = "#fee2e2"; subInk = "#fca5a5";
+          }
+        }
+        const displayClass = node.class === "reversible-with-compensation" ? "compensation" : node.class;
+        const sub = node.kind === "file"
+          ? (node.is_start ? "START FILE (click toggle)" : `${displayClass} (click add)`)
+          : (node.reached ? `${displayClass}${node.proposed ? " *" : ""} · ${node.status}` : `${displayClass} · unreached`);
+        const cursor = node.kind === "file" ? "cursor:pointer;" : "";
+        const dataAttr = node.kind === "file" ? `data-file-path="${esc(node.path)}"` : "";
+        markup += `<g ${dataAttr} style="${cursor}">
+          <rect x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="${node.is_start || node.reached ? 2 : 1.2}"/>
+          <text x="${box.x + 12}" y="${box.y + 24}" font-family="ui-monospace,monospace" font-size="12.5" font-weight="700" fill="${ink}">${esc(node.path)}</text>
+          <text x="${box.x + 12}" y="${box.y + 43}" font-family="ui-monospace,monospace" font-size="10.5" fill="${subInk}">${esc(sub)}</text>
+        </g>`;
+      }
+      svg.innerHTML = markup;
+      svg.querySelectorAll("[data-file-path]").forEach(el => {
+        el.addEventListener("click", () => toggleStart(el.getAttribute("data-file-path")));
+      });
+    }
+
+    function renderStarts(stamp) {
+      const wrap = document.getElementById("starts-group");
+      if (!stamp || !stamp.files) {
+        wrap.innerHTML = "";
+        return;
+      }
+      wrap.innerHTML = `<span style="font-size:0.8rem;color:var(--muted);">Start files:</span>` +
+        stamp.files.map(f => {
+          const sel = activeStarts.includes(f.path);
+          return `<button type="button" class="start-chip ${sel ? "selected" : ""}" data-start="${esc(f.path)}">${esc(f.path)}</button>`;
+        }).join("");
+      wrap.querySelectorAll("[data-start]").forEach(btn => {
+        btn.addEventListener("click", () => toggleStart(btn.getAttribute("data-start")));
+      });
+    }
+
+    function toggleStart(path) {
+      if (!path) return;
+      if (activeStarts.includes(path)) {
+        if (activeStarts.length > 1) {
+          activeStarts = activeStarts.filter(p => p !== path);
+        }
+      } else {
+        activeStarts = [...activeStarts, path];
+      }
+      runEval();
+    }
+
+    function renderOutputs(res) {
+      const cardsEl = document.getElementById("pane-cards");
+      const cliEl = document.getElementById("out-cli");
+      const mermaidEl = document.getElementById("out-mermaid");
+      const stampEl = document.getElementById("out-stamp");
+
+      if (!res.ok) {
+        cardsEl.innerHTML = `<div class="error-banner"><strong>Fail-closed refusal (${esc(res.stage)}):</strong><br>${esc(res.error)}</div>`;
+        cliEl.textContent = `error: ${res.error}`;
+        mermaidEl.textContent = res.mermaid || "";
+        stampEl.textContent = res.stamp_text || "";
+        renderStarts(res.stamp);
+        renderDag(res.graph);
+        return;
+      }
+
+      renderStarts(res.stamp);
+      renderDag(res.graph);
+      cliEl.textContent = `${res.recall_text}\n${res.plan_text}`;
+      mermaidEl.textContent = res.mermaid;
+      stampEl.textContent = res.stamp_text;
+
+      const artifacts = res.plan?.artifacts || [];
+      if (artifacts.length === 0) {
+        cardsEl.innerHTML = `<div class="artifact-card">No downstream artifacts reached from ${esc(activeStarts.join(", "))}.</div>`;
+        return;
+      }
+
+      cardsEl.innerHTML = artifacts.map(art => {
+        const comps = art.compensations.length === 0
+          ? `<div class="chain-line">compensation: none required (artifact already absent)</div>`
+          : `<ul class="comp-list">${art.compensations.map(c =>
+              `<li>${esc(c.candidate)}${c.score !== null && c.score !== undefined ? ` <strong>(score ${esc(c.score)})</strong>` : ""}</li>`
+            ).join("")}</ul>`;
+        return `<div class="artifact-card">
+          <div class="artifact-top">
+            <span class="artifact-path">${esc(art.path)}</span>
+            <span style="display:flex;gap:6px;flex-wrap:wrap;">
+              ${classBadge(art.class, art.proposed)}
+              <span class="badge status">${esc(art.status)}</span>
+            </span>
+          </div>
+          <div class="chain-line">chain: ${esc(art.chain.join(" -> "))}</div>
+          ${comps}
+        </div>`;
+      }).join("");
+    }
+
+    function runEval() {
+      const threshold = Number(slider.value);
+      thresholdVal.textContent = threshold.toFixed(2);
+      const raw = evaluate_scenario(
+        edRecord.value,
+        edState.value,
+        JSON.stringify(activeStarts),
+        edFixtures.value,
+        threshold
+      );
+      lastResult = JSON.parse(raw);
+      renderOutputs(lastResult);
+    }
+
+    function selectPreset(id) {
+      activePresetId = id;
+      const data = JSON.parse(load_preset(id));
+      edRecord.value = data.run_record || "";
+      edState.value = data.current_state || "";
+      edFixtures.value = data.fixtures || "[]";
+      activeStarts = data.starts || [];
+      slider.value = "0.60";
+      document.getElementById("preset-summary").textContent = data.summary || "";
+      document.querySelectorAll(".preset-btn").forEach(b => {
+        b.classList.toggle("active", b.getAttribute("data-preset") === id);
+      });
+      runEval();
+    }
+
+    document.getElementById("input-tabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-tab]");
+      if (!btn) return;
+      const tab = btn.getAttribute("data-tab");
+      document.querySelectorAll("#input-tabs .tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+      edRecord.hidden = tab !== "record";
+      edState.hidden = tab !== "state";
+      edFixtures.hidden = tab !== "fixtures";
+    });
+
+    document.getElementById("output-tabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-tab]");
+      if (!btn) return;
+      activeOutputTab = btn.getAttribute("data-tab");
+      document.querySelectorAll("#output-tabs .tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+      document.getElementById("pane-cards").hidden = activeOutputTab !== "cards";
+      document.getElementById("pane-cli").hidden = activeOutputTab !== "cli";
+      document.getElementById("pane-mermaid").hidden = activeOutputTab !== "mermaid";
+      document.getElementById("pane-stamp").hidden = activeOutputTab !== "stamp";
+    });
+
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      const root = document.documentElement;
+      root.setAttribute("data-theme", root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+
+    document.getElementById("reset-btn").addEventListener("click", () => selectPreset(activePresetId));
+
+    document.getElementById("drift-btn").addEventListener("click", () => {
+      const lines = edState.value.split("\n");
+      const idx = lines.findIndex(l => l.startsWith("file build/") || l.startsWith("file out/"));
+      if (idx >= 0) {
+        const parts = lines[idx].split(" ");
+        if (parts.length === 3) {
+          const flipped = parts[2].startsWith("ffff") ? "0000" + parts[2].slice(4) : "ffff" + parts[2].slice(4);
+          lines[idx] = `${parts[0]} ${parts[1]} ${flipped}`;
+          edState.value = lines.join("\n");
+          runEval();
+        }
+      }
+    });
+
+    document.getElementById("copy-btn").addEventListener("click", async () => {
+      if (!lastResult) return;
+      const text = activeOutputTab === "mermaid"
+        ? (lastResult.mermaid || "")
+        : activeOutputTab === "stamp"
+          ? (lastResult.stamp_text || "")
+          : `${lastResult.recall_text || ""}\n${lastResult.plan_text || ""}`;
+      if (navigator.clipboard && text) {
+        await navigator.clipboard.writeText(text);
+      }
+    });
+
+    [edRecord, edState, edFixtures].forEach(el => el.addEventListener("input", runEval));
+    slider.addEventListener("input", runEval);
+
+    async function boot() {
+      await init();
+      presets = JSON.parse(list_presets());
+      const bar = document.getElementById("preset-bar");
+      bar.innerHTML = presets.map(p =>
+        `<button type="button" class="preset-btn" data-preset="${esc(p.id)}">${esc(p.title)}</button>`
+      ).join("");
+      bar.querySelectorAll(".preset-btn").forEach(btn => {
+        btn.addEventListener("click", () => selectPreset(btn.getAttribute("data-preset")));
+      });
+      pill.classList.add("live");
+      pill.innerHTML = `<span class="dot"></span>Zero-server client WASM active (v${esc(version())})`;
+      selectPreset(presets[0].id);
+    }
+
+    boot();
+  </script>
+</body>
+</html>

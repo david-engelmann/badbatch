@@ -27,9 +27,11 @@
 //! nothing else.
 
 use std::collections::HashMap;
+#[cfg(not(target_arch = "wasm32"))]
 use std::path::Path;
 
 use crate::errors::{Error, Result};
+#[cfg(not(target_arch = "wasm32"))]
 use crate::paths::{os_str_to_bytes, os_string_from_bytes, py_path_folded};
 use crate::pyjson::{LoadsError, Value, dumps_canonical, loads, py_value_repr};
 use crate::pytext::{PyStr, py_repr};
@@ -371,6 +373,7 @@ pub(crate) fn request_key(request: &Value, point: &str) -> String {
 /// folded joined path, which the load messages also name,
 /// and the name is the file name the validation source
 /// names.
+#[cfg(not(target_arch = "wasm32"))]
 pub fn load_fixture_file(path_bytes: &[u8], name: &PyStr) -> Result<Value> {
     let folded = py_path_folded(path_bytes);
     let display = PyStr::from_surrogateescape(&folded);
@@ -402,6 +405,7 @@ pub struct FixturePlayer {
 
 impl FixturePlayer {
     /// Load every fixture in one directory, named as written.
+    #[cfg(not(target_arch = "wasm32"))]
     pub fn load(directory_bytes: &[u8]) -> Result<FixturePlayer> {
         let directory_display = PyStr::from_surrogateescape(directory_bytes);
         // The oracle's path object folds the directory as
