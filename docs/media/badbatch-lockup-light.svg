@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 96" width="540" height="96" role="img" aria-label="badbatch wordmark">
+  <defs>
+    <linearGradient id="bb-lk-light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="80" height="80" rx="20" fill="#ffffff" stroke="url(#bb-lk-light)" stroke-width="2.5"/>
+  <path d="M 28 48 L 46 31 L 68 31 M 28 48 L 68 48 M 28 48 L 46 65 L 68 65" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 28 48 L 46 31 L 68 31" fill="none" stroke="#0d9488" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 28 48 L 68 48" fill="none" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 28 48 L 46 65 L 68 65" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="28" cy="48" r="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+  <circle cx="68" cy="31" r="5" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+  <circle cx="68" cy="48" r="5" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <circle cx="68" cy="65" r="5" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+
+  <text x="108" y="54" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="44" font-weight="800" fill="#0f172a" letter-spacing="-1">badbatch</text>
+  <rect x="316" y="24" width="82" height="28" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+  <text x="357" y="43" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="14" font-weight="700" fill="#0284c7">v0.2.0</text>
+  <text x="110" y="79" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="12.5" font-weight="600" fill="#475569">ARTIFACT RECALL WALKS AND COMPENSATION PLANS</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 280" width="1080" height="280" role="img" aria-label="badbatch 4-stage pipeline">
+  <rect x="0" y="0" width="1080" height="280" rx="16" fill="#0b101b" stroke="#293548" stroke-width="1.5"/>
+  <text x="32" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="13" font-weight="700" fill="#38bdf8">HOW BADBATCH WORKS · DETERMINISTIC FOUR-STAGE PIPELINE (dark)</text>
+
+  <!-- Stage 1 -->
+  <rect x="32" y="68" width="226" height="178" rx="12" fill="#131c2e" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="50" y="96" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="12" font-weight="700" fill="#38bdf8">01 · STAMP</text>
+  <text x="50" y="124" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#f8fafc">Normalize Run Record</text>
+  <text x="50" y="152" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" fill="#94a3b8">Hashes file and artifact bodies</text>
+  <text x="50" y="172" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" fill="#94a3b8">with SHA-256, sorts entries, and</text>
+  <text x="50" y="192" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" fill="#94a3b8">refuses cycles iteratively.</text>
+  <text x="50" y="226" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="11.5" fill="#38bdf8">badbatch stamp record.txt</text>
+
+  <path d="M 262 157 L 288 157" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Stage 2 -->
+  <rect x="292" y="68" width="226" height="178" rx="12" fill="#131c2e" stroke="#14b8a6" stroke-width="1.8"/>
+  <text x="310" y="96" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="12" font-weight="700" fill="#14b8a6">02 · RECALL</text>
+  <text x="310" y="124" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#f8fafc">Walk Blast Radius</text>
+  <text x="310" y="152" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" fill="#94a3b8">BFS union from one or more</text>
+  <text x="310" y="172" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" fill="#94a3b8">starts, shortest chain, status</text>
+  <text x="310" y="192" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" fill="#94a3b8">current, drifted, or missing.</text>
+  <text x="310" y="226" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="11.5" fill="#14b8a6">badbatch recall &lt;args&gt;</text>
+
+  <path d="M 522 157 L 548 157" fill="none" stroke="#14b8a6" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Stage 3 -->
+  <rect x="552" y="68" width="226" height="178" rx="12" fill="#131c2e" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="570" y="96" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="12" font-weight="700" fill="#f59e0b">03 · PLAN</text>
+  <text x="570" y="124" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#f8fafc">Rank Compensations</text>
+  <text x="570" y="152" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" fill="#94a3b8">Proposes rebuild, remove, or</text>
+  <text x="570" y="172" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" fill="#94a3b8">quarantine per class and status</text>
+  <text x="570" y="192" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" fill="#94a3b8">for human sign-off. Zero exec.</text>
+  <text x="570" y="226" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="11.5" fill="#f59e0b">badbatch plan &lt;args&gt;</text>
+
+  <path d="M 782 157 L 808 157" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Stage 4 -->
+  <rect x="812" y="68" width="236" height="178" rx="12" fill="#131c2e" stroke="#ef4444" stroke-width="1.8"/>
+  <text x="830" y="96" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="12" font-weight="700" fill="#ef4444">04 · GRAPH AND MCP</text>
+  <text x="830" y="124" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#f8fafc">Inspect Everywhere</text>
+  <text x="830" y="152" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" fill="#94a3b8">Emit Mermaid, DOT, JSON DAGs</text>
+  <text x="830" y="172" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" fill="#94a3b8">or serve five read-only MCP</text>
+  <text x="830" y="192" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" fill="#94a3b8">tools over newline stdio JSON.</text>
+  <text x="830" y="226" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="11.5" fill="#ef4444">badbatch graph / mcp</text>
+</svg>

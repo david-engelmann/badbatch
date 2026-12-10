@@ -92,6 +92,6 @@ error: the recall cannot start from src/missing.py, which is not a file entry in
 ## Going further
 
 The `--fixtures <directory>` option on recall and plan consults recorded
-judgment fixtures, and the README Usage section describes what it may
-change. The [contract](../CONTRACT.md) states every format and rule as an
-obligation that can fail.
+judgment fixtures, as described in the [contract](../CONTRACT.md) and
+README. Both files capture every syntax rule and walk behavior as
+obligations that can fail.
