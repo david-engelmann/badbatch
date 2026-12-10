@@ -19,7 +19,7 @@ body:
     id: platform
     attributes:
       label: Operating system, architecture, and Rust version
-      placeholder: "macOS aarch64, Rust 1.85.0+"
+      placeholder: "macOS aarch64, Rust 1.91.1+"
     validations:
       required: true
   - type: textarea

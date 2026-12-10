@@ -4,7 +4,7 @@ Thank you for contributing to `badbatch`. Read [README.md](README.md), [CONTRACT
 
 ## Toolchain and prerequisites
 
-Install Rust `1.85` or newer. Badbatch is a zero-Python repository, and tests enforce that no `.py` or `pyproject.toml` files exist anywhere in the tree and that no `serde` or `serde_json` dependency enters the shipped crate manifest.
+Install Rust `1.91` or newer. Badbatch is a zero-Python repository, and tests enforce that no `.py` or `pyproject.toml` files exist anywhere in the tree and that no `serde` or `serde_json` dependency enters the shipped crate manifest.
 
 ## Contract-first workflow
 
