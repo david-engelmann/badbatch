@@ -46,7 +46,7 @@ pkg-fmt = "zip"
 [dependencies]
 anyhow = "1"
 clap = { version = "4", features = ["derive"] }
-sha2 = "0.10"
+sha2 = "0.11"
 thiserror = "2"
 
 [dev-dependencies]
